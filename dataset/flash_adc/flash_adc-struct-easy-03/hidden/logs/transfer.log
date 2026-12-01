@@ -1,0 +1,584 @@
+Using SPARSE 1.3 as Direct Linear Solver
+Warning: singular matrix:  check node xdut.q3
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node xdut.q3
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node xdut.q3
+
+Warning: singular matrix:  check node xdut.q3
+
+Warning: singular matrix:  check node xdut.q3
+
+Warning: singular matrix:  check node xdut.q3
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hidden 16-code-center transfer test at 50 ms/s.
+
+ASCII raw file "/tmp/fi-i4arxiq1/transfer.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+No. of Data Columns : 9  
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vdd                                        1.8
+vrefp                                      1.8
+vinp                                   0.05625
+vinn                                   1.74375
+clk_src                                      0
+clk                                1.72034e-08
+xdut.s1                                0.11348
+xdut.s2                               0.226567
+xdut.s3                               0.339318
+xdut.s4                               0.451789
+xdut.s5                               0.564035
+xdut.s6                               0.676114
+xdut.s7                               0.788082
+xdut.s8                               0.899993
+xdut.s9                                 1.0119
+xdut.s10                               1.12387
+xdut.s11                               1.23595
+xdut.s12                                1.3482
+xdut.s13                               1.46067
+xdut.s14                               1.57343
+xdut.s15                               1.68652
+xdut.clks                                  1.8
+xdut.vhp                             0.0570297
+xdut.vhn                               1.74208
+xdut.vp1                              0.871774
+xdut.vn1                              0.927781
+xdut.xc1.tail                         0.654738
+xdut.xc1.dx                                1.8
+xdut.xc1.dy                                1.8
+xdut.cn1                                   1.8
+xdut.cp1                                   1.8
+xdut.q1                             3.4764e-07
+xdut.qb1                                   1.8
+xdut.xs1.xg1.nx                     1.7382e-07
+xdut.xs1.xg2.nx                        1.44768
+xdut.vp2                              0.815229
+xdut.vn2                              0.984325
+xdut.xc2.tail                         0.696117
+xdut.xc2.dx                                1.8
+xdut.xc2.dy                                1.8
+xdut.cn2                                   1.8
+xdut.cp2                                   1.8
+xdut.q2                                    1.8
+xdut.qb2                            3.4764e-07
+xdut.xs2.xg1.nx                        1.44768
+xdut.xs2.xg2.nx                     1.7382e-07
+xdut.vp3                              0.758853
+xdut.vn3                                1.0407
+xdut.xc3.tail                           0.7431
+xdut.xc3.dx                                1.8
+xdut.xc3.dy                                1.8
+xdut.cn3                                   1.8
+xdut.cp3                                   1.8
+xdut.vp4                              0.702616
+xdut.vn4                               1.09694
+xdut.xc4.tail                          0.79035
+xdut.xc4.dx                                1.8
+xdut.xc4.dy                                1.8
+xdut.cn4                                   1.8
+xdut.cp4                                   1.8
+xdut.q4                             3.4922e-07
+xdut.qb4                                   1.8
+xdut.xs4.xg1.nx                     1.7461e-07
+xdut.xs4.xg2.nx                        1.44768
+xdut.vp5                              0.646492
+xdut.vn5                               1.15306
+xdut.xc5.tail                         0.837619
+xdut.xc5.dx                                1.8
+xdut.xc5.dy                                1.8
+xdut.cn5                                   1.8
+xdut.cp5                                   1.8
+xdut.q5                            3.47916e-07
+xdut.qb5                                   1.8
+xdut.xs5.xg1.nx                    1.73958e-07
+xdut.xs5.xg2.nx                        1.44768
+xdut.vp6                              0.590452
+xdut.vn6                                1.2091
+xdut.xc6.tail                         0.884917
+xdut.xc6.dx                                1.8
+xdut.xc6.dy                                1.8
+xdut.cn6                                   1.8
+xdut.cp6                                   1.8
+xdut.q6                            3.48196e-07
+xdut.qb6                                   1.8
+xdut.xs6.xg1.nx                    1.74098e-07
+xdut.xs6.xg2.nx                        1.44768
+xdut.vp7                              0.534468
+xdut.vn7                               1.26508
+xdut.xc7.tail                         0.932264
+xdut.xc7.dx                                1.8
+xdut.xc7.dy                                1.8
+xdut.cn7                                   1.8
+xdut.cp7                                   1.8
+xdut.q7                            3.47661e-07
+xdut.qb7                                   1.8
+xdut.xs7.xg1.nx                    1.73831e-07
+xdut.xs7.xg2.nx                        1.44768
+xdut.vp8                              0.478512
+xdut.vn8                               1.32104
+xdut.xc8.tail                         0.979679
+xdut.xc8.dx                                1.8
+xdut.xc8.dy                                1.8
+xdut.cn8                                   1.8
+xdut.cp8                                   1.8
+xdut.q8                            3.47955e-07
+xdut.qb8                                   1.8
+xdut.xs8.xg1.nx                    1.73977e-07
+xdut.xs8.xg2.nx                        1.44768
+xdut.vp9                              0.422557
+xdut.vn9                               1.37699
+xdut.xc9.tail                          1.02718
+xdut.xc9.dx                                1.8
+xdut.xc9.dy                                1.8
+xdut.cn9                                   1.8
+xdut.cp9                                   1.8
+xdut.q9                            3.48894e-07
+xdut.qb9                                   1.8
+xdut.xs9.xg1.nx                    1.74447e-07
+xdut.xs9.xg2.nx                        1.44768
+xdut.vp10                             0.366573
+xdut.vn10                              1.43298
+xdut.xc10.tail                         1.07477
+xdut.xc10.dx                               1.8
+xdut.xc10.dy                               1.8
+xdut.cn10                                  1.8
+xdut.cp10                                  1.8
+xdut.q10                           3.48891e-07
+xdut.qb10                                  1.8
+xdut.xs10.xg1.nx                   1.74445e-07
+xdut.xs10.xg2.nx                       1.44768
+xdut.vp11                             0.310534
+xdut.vn11                              1.48902
+xdut.xc11.tail                         1.12249
+xdut.xc11.dx                               1.8
+xdut.xc11.dy                               1.8
+xdut.cn11                                  1.8
+xdut.cp11                                  1.8
+xdut.q11                            3.4766e-07
+xdut.qb11                                  1.8
+xdut.xs11.xg1.nx                    1.7383e-07
+xdut.xs11.xg2.nx                       1.44768
+xdut.vp12                              0.25441
+xdut.vn12                              1.54514
+xdut.xc12.tail                         1.17033
+xdut.xc12.dx                               1.8
+xdut.xc12.dy                               1.8
+xdut.cn12                                  1.8
+xdut.cp12                                  1.8
+xdut.q12                           3.47952e-07
+xdut.qb12                                  1.8
+xdut.xs12.xg1.nx                   1.73976e-07
+xdut.xs12.xg2.nx                       1.44768
+xdut.vp13                             0.198175
+xdut.vn13                              1.60138
+xdut.xc13.tail                         1.21833
+xdut.xc13.dx                               1.8
+xdut.xc13.dy                               1.8
+xdut.cn13                                  1.8
+xdut.cp13                                  1.8
+xdut.q13                                   1.8
+xdut.qb13                           3.4764e-07
+xdut.xs13.xg1.nx                       1.44768
+xdut.xs13.xg2.nx                    1.7382e-07
+xdut.vp14                               0.1418
+xdut.vn14                              1.65775
+xdut.xc14.tail                         1.26648
+xdut.xc14.dx                               1.8
+xdut.xc14.dy                               1.8
+xdut.cn14                                  1.8
+xdut.cp14                                  1.8
+xdut.q14                                   1.8
+xdut.qb14                           3.4764e-07
+xdut.xs14.xg1.nx                       1.44768
+xdut.xs14.xg2.nx                    1.7382e-07
+xdut.vp15                            0.0852561
+xdut.vn15                               1.7143
+xdut.xc15.tail                         1.31482
+xdut.xc15.dx                               1.8
+xdut.xc15.dy                               1.8
+xdut.cn15                                  1.8
+xdut.cp15                                  1.8
+xdut.q15                           3.47256e-07
+xdut.qb15                                  1.8
+xdut.xs15.xg1.nx                   1.73628e-07
+xdut.xs15.xg2.nx                       1.44768
+xdut.b3n                                   1.8
+d3                                 1.77621e-07
+xdut.x42.n1                                1.8
+xdut.x42.x1.nx                       0.0558471
+xdut.x42.n2                                1.8
+xdut.x42.x2.nx                     7.18839e-10
+xdut.x42.n3                                1.8
+xdut.x42.x3.nx                     7.18839e-10
+xdut.b2a                            3.4733e-07
+xdut.x42.x4.nx                     1.73665e-07
+xdut.x4c.n1                                1.8
+xdut.x4c.x1.nx                      0.00822831
+xdut.x4c.n2                                1.8
+xdut.x4c.x2.nx                     7.18839e-10
+xdut.x4c.n3                                1.8
+xdut.x4c.x3.nx                     7.18839e-10
+d2                                 3.47053e-07
+xdut.x4c.x4.nx                     1.73526e-07
+xdut.x21.n1                                1.8
+xdut.x21.x1.nx                         1.44768
+xdut.x21.n2                        3.47053e-07
+xdut.x21.x2.nx                     1.73526e-07
+xdut.x21.n3                                1.8
+xdut.x21.x3.nx                     7.18839e-10
+xdut.b1a                                   1.8
+xdut.x21.x4.nx                     7.18839e-10
+xdut.x22.n1                                1.8
+xdut.x22.x1.nx                      0.00822242
+xdut.x22.n2                                1.8
+xdut.x22.x2.nx                     7.18839e-10
+xdut.x22.n3                                1.8
+xdut.x22.x3.nx                     7.18839e-10
+xdut.b1b                            3.4764e-07
+xdut.x22.x4.nx                      1.7382e-07
+xdut.x23.n1                                1.8
+xdut.x23.x1.nx                       0.0562949
+xdut.x23.n2                                1.8
+xdut.x23.x2.nx                     7.18839e-10
+xdut.x23.n3                                1.8
+xdut.x23.x3.nx                     7.18839e-10
+xdut.b1c                           3.47053e-07
+xdut.x23.x4.nx                     1.73526e-07
+xdut.x24.n1                                1.8
+xdut.x24.x1.nx                         1.44768
+xdut.x24.n2                        3.47053e-07
+xdut.x24.x2.nx                     1.73526e-07
+xdut.x24.n3                                1.8
+xdut.x24.x3.nx                     7.18839e-10
+xdut.b1d                                   1.8
+xdut.x24.x4.nx                     7.18839e-10
+xdut.x25.n1                                1.8
+xdut.x25.x1.nx                     7.18839e-10
+xdut.x25.n2                                1.8
+xdut.x25.x2.nx                     7.18839e-10
+xdut.x25.n3                         3.4764e-07
+xdut.x25.x3.nx                      1.7382e-07
+xdut.b1e                                   1.8
+xdut.x25.x4.nx                         1.44768
+xdut.x26.n1                        3.48227e-07
+xdut.x26.x1.nx                     1.74113e-07
+xdut.x26.n2                                1.8
+xdut.x26.x2.nx                         1.44768
+xdut.x26.n3                                1.8
+xdut.x26.x3.nx                         1.44768
+d1                                 3.47053e-07
+xdut.x26.x4.nx                     1.73526e-07
+xdut.x01.n1                                1.8
+xdut.x01.x1.nx                     7.18839e-10
+xdut.x01.n2                                1.8
+xdut.x01.x2.nx                     7.18839e-10
+xdut.x01.n3                         3.4764e-07
+xdut.x01.x3.nx                      1.7382e-07
+xdut.a1                                    1.8
+xdut.x01.x4.nx                         1.44768
+xdut.x02.n1                                1.8
+xdut.q3                               0.979435
+xdut.x02.x1.nx                        0.758206
+xdut.x02.n2                          0.0352895
+xdut.x02.x2.nx                      0.00814057
+xdut.x02.n3                                1.8
+xdut.x02.x3.nx                     7.18839e-10
+xdut.a2                                    1.8
+xdut.x02.x4.nx                     1.66188e-09
+xdut.x03.n1                                1.8
+xdut.x03.x1.nx                      0.00822243
+xdut.x03.n2                                1.8
+xdut.x03.x2.nx                     7.18839e-10
+xdut.x03.n3                                1.8
+xdut.x03.x3.nx                     7.18839e-10
+xdut.a3                             3.4733e-07
+xdut.x03.x4.nx                     1.73665e-07
+xdut.x04.n1                                1.8
+xdut.x04.x1.nx                       0.0537456
+xdut.x04.n2                                1.8
+xdut.x04.x2.nx                     7.18839e-10
+xdut.x04.n3                                1.8
+xdut.x04.x3.nx                     7.18839e-10
+xdut.a4                            3.47332e-07
+xdut.x04.x4.nx                     1.73666e-07
+xdut.x05.n1                                1.8
+xdut.x05.x1.nx                      -0.0346075
+xdut.x05.n2                                1.8
+xdut.x05.x2.nx                     7.18839e-10
+xdut.x05.n3                                1.8
+xdut.x05.x3.nx                     7.18839e-10
+xdut.a5                            3.47119e-07
+xdut.x05.x4.nx                     1.73559e-07
+xdut.x06.n1                                1.8
+xdut.x06.x1.nx                       0.0541888
+xdut.x06.n2                                1.8
+xdut.x06.x2.nx                     7.18839e-10
+xdut.x06.n3                                1.8
+xdut.x06.x3.nx                     7.18839e-10
+xdut.a6                            3.47117e-07
+xdut.x06.x4.nx                     1.73559e-07
+xdut.x07.n1                        3.48227e-07
+xdut.x07.x1.nx                     1.74113e-07
+xdut.x07.n2                                1.8
+xdut.x07.x2.nx                         1.44768
+xdut.x07.n3                                1.8
+xdut.x07.x3.nx                         1.44768
+xdut.a7                            3.46784e-07
+xdut.x07.x4.nx                     1.73392e-07
+xdut.x08.n1                        3.48227e-07
+xdut.x08.x1.nx                     1.74113e-07
+xdut.x08.n2                                1.8
+xdut.x08.x2.nx                         1.44768
+xdut.x08.n3                                1.8
+xdut.x08.x3.nx                         1.44768
+xdut.x1                             3.4733e-07
+xdut.x08.x4.nx                     1.73665e-07
+xdut.x09.n1                                1.8
+xdut.x09.x1.nx                      0.00822012
+xdut.x09.n2                                1.8
+xdut.x09.x2.nx                     7.18839e-10
+xdut.x09.n3                                1.8
+xdut.x09.x3.nx                     7.18839e-10
+xdut.x2                            3.47332e-07
+xdut.x09.x4.nx                     1.73666e-07
+xdut.x10.n1                                1.8
+xdut.x10.x1.nx                       0.0408057
+xdut.x10.n2                                1.8
+xdut.x10.x2.nx                     7.18839e-10
+xdut.x10.n3                                1.8
+xdut.x10.x3.nx                     7.18839e-10
+xdut.x3                            3.46783e-07
+xdut.x10.x4.nx                     1.73392e-07
+xdut.x11.n1                                1.8
+xdut.x11.x1.nx                      0.00822253
+xdut.x11.n2                                1.8
+xdut.x11.x2.nx                     7.18839e-10
+xdut.x11.n3                                1.8
+xdut.x11.x3.nx                     7.18839e-10
+xdut.y1                            3.48307e-07
+xdut.x11.x4.nx                     1.74154e-07
+xdut.x12.n1                                1.8
+xdut.x12.x1.nx                        0.374861
+xdut.x12.n2                                1.8
+xdut.x12.x2.nx                     7.18839e-10
+xdut.x12.n3                                1.8
+xdut.x12.x3.nx                     7.18839e-10
+xdut.y2                             3.4829e-07
+xdut.x12.x4.nx                     1.74145e-07
+xdut.x13.n1                                1.8
+xdut.x13.x1.nx                      -0.0346112
+xdut.x13.n2                                1.8
+xdut.x13.x2.nx                     7.18839e-10
+xdut.x13.n3                                1.8
+xdut.x13.x3.nx                     7.18839e-10
+xdut.z1                            3.46668e-07
+xdut.x13.x4.nx                     1.73334e-07
+xdut.x14.n1                                1.8
+xdut.x14.x1.nx                        0.523385
+xdut.x14.n2                                1.8
+xdut.x14.x2.nx                     7.18839e-10
+xdut.x14.n3                                1.8
+xdut.x14.x3.nx                     7.18839e-10
+d0                                 3.47053e-07
+xdut.x14.x4.nx                     1.73526e-07
+vclk#branch                        3.44067e-10
+vinn#branch                       -3.15781e-05
+vinp#branch                        3.16113e-05
+vrefp#branch                       -0.00113484
+vdd#branch                        -4.25439e-05
+vss#branch                        -3.56662e-09
+
+ Reference value :  0.00000e+00
+ Reference value :  3.28556e-10
+ Reference value :  5.18357e-10
+ Reference value :  1.34191e-09
+ Reference value :  2.15579e-09
+ Reference value :  2.40744e-09
+ Reference value :  4.96892e-09
+ Reference value :  8.61892e-09
+ Reference value :  1.01594e-08
+ Reference value :  1.34679e-08
+ Reference value :  1.83179e-08
+ Reference value :  2.01851e-08
+ Reference value :  2.20728e-08
+ Reference value :  2.54228e-08
+ Reference value :  2.94728e-08
+ Reference value :  3.08602e-08
+ Reference value :  3.52602e-08
+ Reference value :  3.92602e-08
+ Reference value :  4.06506e-08
+ Reference value :  4.45867e-08
+ Reference value :  4.83367e-08
+ Reference value :  5.01643e-08
+ Reference value :  5.37359e-08
+ Reference value :  5.77859e-08
+ Reference value :  6.00865e-08
+ Reference value :  6.17402e-08
+ Reference value :  6.41402e-08
+ Reference value :  6.71402e-08
+ Reference value :  7.00346e-08
+ Reference value :  7.28790e-08
+ Reference value :  7.65674e-08
+ Reference value :  7.99174e-08
+ Reference value :  8.04348e-08
+ Reference value :  8.26764e-08
+ Reference value :  8.29075e-08
+ Reference value :  8.46671e-08
+ Reference value :  8.90171e-08
+ Reference value :  9.16431e-08
+ Reference value :  9.63750e-08
+ Reference value :  1.00069e-07
+ Reference value :  1.01162e-07
+ Reference value :  1.02906e-07
+ Reference value :  1.03238e-07
+ Reference value :  1.07233e-07
+ Reference value :  1.10036e-07
+ Reference value :  1.11630e-07
+ Reference value :  1.15105e-07
+ Reference value :  1.18475e-07
+ Reference value :  1.20246e-07
+ Reference value :  1.23068e-07
+ Reference value :  1.27418e-07
+ Reference value :  1.30107e-07
+ Reference value :  1.33450e-07
+ Reference value :  1.37375e-07
+ Reference value :  1.40088e-07
+ Reference value :  1.42192e-07
+ Reference value :  1.43047e-07
+ Reference value :  1.43315e-07
+ Reference value :  1.44131e-07
+ Reference value :  1.48281e-07
+ Reference value :  1.50115e-07
+ Reference value :  1.53055e-07
+ Reference value :  1.56508e-07
+ Reference value :  1.60022e-07
+ Reference value :  1.60989e-07
+ Reference value :  1.62843e-07
+ Reference value :  1.63085e-07
+ Reference value :  1.65835e-07
+ Reference value :  1.69685e-07
+ Reference value :  1.70761e-07
+ Reference value :  1.74861e-07
+ Reference value :  1.79513e-07
+ Reference value :  1.81275e-07
+ Reference value :  1.83042e-07
+ Reference value :  1.83339e-07
+ Reference value :  1.87973e-07
+ Reference value :  1.90089e-07
+ Reference value :  1.92885e-07
+ Reference value :  1.96467e-07
+ Reference value :  2.00063e-07
+ Reference value :  2.01885e-07
+ Reference value :  2.03171e-07
+ Reference value :  2.03771e-07
+ Reference value :  2.07871e-07
+ Reference value :  2.10075e-07
+ Reference value :  2.12752e-07
+ Reference value :  2.15914e-07
+ Reference value :  2.19914e-07
+ Reference value :  2.20472e-07
+ Reference value :  2.23032e-07
+ Reference value :  2.23595e-07
+ Reference value :  2.23874e-07
+ Reference value :  2.27761e-07
+ Reference value :  2.30084e-07
+ Reference value :  2.32438e-07
+ Reference value :  2.35172e-07
+ Reference value :  2.38922e-07
+ Reference value :  2.40298e-07
+ Reference value :  2.42559e-07
+ Reference value :  2.43354e-07
+ Reference value :  2.44598e-07
+ Reference value :  2.48598e-07
+ Reference value :  2.50272e-07
+ Reference value :  2.54181e-07
+ Reference value :  2.57481e-07
+ Reference value :  2.60077e-07
+ Reference value :  2.61798e-07
+ Reference value :  2.63128e-07
+ Reference value :  2.63389e-07
+ Reference value :  2.66635e-07
+ Reference value :  2.70030e-07
+ Reference value :  2.72239e-07
+ Reference value :  2.75761e-07
+ Reference value :  2.79811e-07
+ Reference value :  2.80714e-07
+ Reference value :  2.82764e-07
+ Reference value :  2.83119e-07
+ Reference value :  2.86508e-07
+ Reference value :  2.90021e-07
+ Reference value :  2.92497e-07
+ Reference value :  2.96375e-07
+ Reference value :  3.00051e-07
+ Reference value :  3.01486e-07
+ Reference value :  3.03017e-07
+ Reference value :  3.03224e-07
+ Reference value :  3.05216e-07
+ Reference value :  3.09066e-07
+ Reference value :  3.10283e-07
+ Reference value :  3.15000e-07
+ Reference value :  3.19625e-07
+ Reference value :  3.20640e-07
+ Reference value :  3.22745e-07
+ Reference value :  3.22990e-07
+ Reference value :  3.26166e-07
+ Reference value :  3.29966e-07
+ Reference value :  3.31551e-07
+ Reference value :  3.35000e-07
+ Reference value :  3.38325e-07
+ Reference value :  3.40188e-07
+ Reference value :  3.42049e-07
+ Reference value :  3.42962e-07
+ Reference value :  3.43712e-07
+ Reference value :  3.48312e-07
+ Reference value :  3.50643e-07
+ Reference value :  3.54593e-07
+ Reference value :  3.58210e-07
+ Reference value :  3.60132e-07
+ Reference value :  3.61888e-07
+ Reference value :  3.63129e-07
+ Reference value :  3.67079e-07
+ Reference value :  3.70048e-07
+ Reference value :  3.73063e-07
+ Reference value :  3.77213e-07
+ Reference value :  3.80072e-07
+ Reference value :  3.82019e-07
+ Reference value :  3.86119e-07
+ Reference value :  3.90036e-07
+ Reference value :  3.92546e-07
+ Reference value :  3.96496e-07
+No. of Data Rows : 10030
+
+Total analysis time (seconds) = 42.499
+
+Total elapsed time (seconds) = 46.392 
+
+Total DRAM available = 8023.641 MB.
+DRAM currently available = 7263.863 MB.
+Maximum ngspice program size =  203.676 MB.
+Current ngspice program size =  194.645 MB.
+
+Shared ngspice pages =   10.480 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =  184.355 MB.
+

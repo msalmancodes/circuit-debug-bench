@@ -1,0 +1,11 @@
+# Optional user-space environment (no root): use when the server lacks ngspice >= 42 or Python >= 3.10.
+#   conda env create -f environment.yml && conda activate sky130-faults
+name: sky130-faults
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - ngspice>=42      # dataset validated with ngspice 42
+  - git
+  - make
+  - patch

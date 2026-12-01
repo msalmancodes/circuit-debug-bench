@@ -1,0 +1,9 @@
+# downloaded models (make setup) and simulation caches
+pdk/
+work/
+regenerated/
+eval.json
+*.raw
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

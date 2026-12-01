@@ -1,0 +1,10 @@
+--- a/circuit.spi
++++ b/circuit.spi
+@@ -65,7 +65,6 @@
+ RL7 s7 s6 100
+ RL8 s8 s7 100
+ RL9 s9 s8 100
+-RL9_dup s9 s8 100
+ RL10 s10 s9 100
+ RL11 s11 s10 100
+ RL12 s12 s11 100
