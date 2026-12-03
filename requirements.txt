@@ -1,6 +1,2 @@
-numpy
-pandas
-pyyaml
-pytest
-matplotlib
-volare
+pyyaml>=6
+pytest>=7
