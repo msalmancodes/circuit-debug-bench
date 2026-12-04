@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import random
+import re
 import shutil
 from types import SimpleNamespace
 
@@ -20,7 +21,7 @@ from cdb.faults.parameter import (DEFAULT_FACTORS, MIN_FET_L, MIN_FET_W_PER_FING
                                   ParameterFaults)
 from cdb.netlist.common import (apply_line_ops, apply_unified_patch, gnu_patch, line_ops, normalize,
                                 suspicious_names, unified_patch)
-from cdb.netlist.params import format_value, parse_devices, parse_value, set_param
+from cdb.netlist.params import format_value, has_exponent, parse_devices, parse_value, set_param
 from cdb.paths import REPO_ROOT
 
 EXPECTED_COUNTS = {"bandgap_ref": 219, "capless_ldo": 339}   # = legacy candidates.csv rows
@@ -59,15 +60,44 @@ def test_format_keeps_suffix():
     assert format_value(57.6, "72") == "57.6"
 
 
-@pytest.mark.parametrize("like", ["2.2k", "3p", "750k", "72", "1.0", "10meg", "0.35", "150", "850p"])
+@pytest.mark.parametrize("like", ["2.2k", "3p", "750k", "72", "1.0", "10meg", "0.35", "150", "850p",
+                                  "10000", "21.5", "0.5", "1e+05", "2.5E-6"])
 @pytest.mark.parametrize("factor", DEFAULT_FACTORS)
 def test_format_parse_round_trip(like, factor):
     x = parse_value(like) * factor
     tok = format_value(x, like)
     assert parse_value(tok) == pytest.approx(x, rel=5e-4)          # 4 significant figures
-    suf = like.lstrip("0123456789.+-e")
+    suf = like.lstrip("0123456789.+-eE")
     assert tok.endswith(suf)
     assert format_value(parse_value(tok), like) == tok             # stable once formatted
+
+
+@pytest.mark.parametrize("x,like,tok", [
+    (2.0, "1.0", "2.0"), (2.0, "0.5", "2.0"), (40000.0, "10000", "40000"),
+    (26.875, "21.5", "26.88"), (5e3, "20k", "5k"), (12e-12, "3p", "12p"),
+    (12500.0, "10000", "12500"), (1e5, "10000", "100000"), (1000.0, "10000", "1000"),
+    (22e3, "2.2k", "22.0k"), (0.05, "0.5", "0.05"), (10.0, "1.0", "10.0"), (215.0, "21.5", "215.0"),
+    (123456.0, "100", "123500"), (1.2345e-7, "1", "0.0000001235"), (6e-12, "3pF", "6pF"),
+    (4e5, "1e+05", "4e+05"), (1.25e5, "1e+05", "1.25e+05"), (2e-6, "1.0E-6", "2.0E-6"),
+])
+def test_format_style_rules(x, like, tok):
+    """New values keep the original token's style: no exponent unless the original has one,
+    a decimal point if it has one, the same SI suffix, at most 4 significant figures."""
+    assert format_value(x, like) == tok
+
+
+def _significant_digits(tok: str) -> int:
+    mant = re.match(r"[+-]?(\d*\.?\d*)", tok).group(1)
+    return len(mant.replace(".", "").lstrip("0").rstrip("0"))
+
+
+@pytest.mark.parametrize("like", ["10000", "1.0", "0.5", "21.5", "2.2k", "20k", "3p", "150", "1.5"])
+@pytest.mark.parametrize("factor", DEFAULT_FACTORS + [1e-4, 3.3e4, 1.23456])
+def test_format_never_adds_exponent(like, factor):
+    tok = format_value(parse_value(like) * factor, like)
+    assert not has_exponent(tok), tok
+    assert ("." in tok) or ("." not in like), tok                 # a decimal point is kept
+    assert _significant_digits(tok) <= 4, tok
 
 
 # --------------------------------------------------------------------------- devices
@@ -178,6 +208,10 @@ def test_text_contract(circ_cands):
             assert len(old) == len(new) and diff == [(f"{p}={a['old']}", f"{p}={a['new']}")]
         assert parse_value(a["new"]) == pytest.approx(parse_value(a["old"]) * a["factor"], rel=1e-3)
         assert suspicious_names(golden, t) == []
+        # the new token is written in the old token's style (does not stand out in the netlist)
+        assert not has_exponent(a["new"]) or has_exponent(a["old"]), (a["old"], a["new"])
+        if "." in a["old"]:
+            assert "." in a["new"], (a["old"], a["new"])
 
 
 def test_inverse_restores_golden(circ_cands):
@@ -243,22 +277,58 @@ def test_bandgap_specifics():
 
 # --------------------------------------------------------------------------- legacy parity
 @pytest.mark.skipif(not LEGACY.is_dir(), reason="legacy dataset/parameter not present")
+def _same_number(a: str, b: str) -> bool:
+    """Two numeric tokens with the same value (legacy wrote ``%.4g``: ``4e+04`` for ``40000``,
+    ``2`` for ``2.0``; values and candidate order are unchanged, only the spelling)."""
+    x, y = parse_value(a), parse_value(b)
+    return x is not None and y is not None and x == pytest.approx(y, rel=1e-12, abs=0)
+
+
+def _same_netlist_numerically(a: str, b: str) -> bool:
+    """Equal netlists up to the spelling of numeric values (``key=value`` or plain tokens)."""
+    la, lb = a.splitlines(), b.splitlines()
+    if len(la) != len(lb):
+        return False
+    for x, y in zip(la, lb):
+        if x == y:
+            continue
+        tx, ty = x.split(), y.split()
+        if len(tx) != len(ty):
+            return False
+        for p, q in zip(tx, ty):
+            if p == q:
+                continue
+            kp, _, vp = p.rpartition("=")
+            kq, _, vq = q.rpartition("=")
+            if kp.lower() != kq.lower() or not _same_number(vp, vq):
+                return False
+    return True
+
+
+@pytest.mark.skipif(not LEGACY.is_dir(), reason="legacy dataset/parameter not present")
 def test_matches_legacy_candidates_csv(circ_cands):
+    """Same sites, factors and order as legacy; new values equal numerically (the token style
+    changed: no exponent notation, decimal point kept)."""
     circ, cands = circ_cands
     rows = list(csv.DictReader(open(LEGACY / circ.name / "candidates.csv")))
-    assert [(r["device"], r["param"], r["old"], r["new"]) for r in rows] == \
-           [(_device(c), c.args["param"], c.args["old"], c.args["new"]) for c in cands]
+    assert [(r["device"], r["param"], r["old"]) for r in rows] == \
+           [(_device(c), c.args["param"], c.args["old"]) for c in cands]
+    assert all(_same_number(r["new"], c.args["new"]) for r, c in zip(rows, cands))
     assert all(abs(float(r["factor"]) - c.args["factor"]) < 1e-9 for r, c in zip(rows, cands))
+    # the spelling differs exactly where legacy used exponent notation or dropped a decimal point
+    for r, c in zip(rows, cands):
+        if r["new"] != c.args["new"]:
+            assert has_exponent(r["new"]) or ("." in r["old"] and "." not in r["new"]), r
 
 
 @pytest.mark.skipif(not LEGACY.is_dir(), reason="legacy dataset/parameter not present")
 def test_legacy_instances_are_candidates(circ_cands):
     circ, cands = circ_cands
-    by = {(_device(c), c.args["param"], c.args["new"]): c for c in cands}
+    by = {(_device(c), c.args["param"], parse_value(c.args["new"])): c for c in cands}
     insts = sorted((LEGACY / circ.name).glob("*/fault.json"))
     assert insts
     for f in insts:
         e = json.loads(f.read_text())["edits"][0]
-        c = by[(e["device"], e["param"], e["new"])]
+        c = by[(e["device"], e["param"], parse_value(e["new"]))]
         legacy_faulted = (f.parent / "faulted.spi").read_text()
-        assert normalize(legacy_faulted) == c.faulted_text
+        assert _same_netlist_numerically(normalize(legacy_faulted), c.faulted_text)

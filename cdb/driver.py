@@ -261,8 +261,8 @@ class _Job:
         taken: set[str] = set()
         n = 0
         for s in spares:
-            if s.rule_tier == "medium" and not (set(s.cand.sites) & taken):
-                taken.update(s.cand.sites)
+            if s.rule_tier == "medium" and not (set(s.cand.golden_sites) & taken):
+                taken.update(s.cand.golden_sites)
                 n += 1
         return n
 
@@ -360,8 +360,8 @@ class _Job:
             seen: set[str] = set()
             first, rest = [], []
             for s in b:
-                (rest if set(s.cand.sites) & seen else first).append(s)
-                seen.update(s.cand.sites)
+                (rest if set(s.cand.golden_sites) & seen else first).append(s)
+                seen.update(s.cand.golden_sites)
             b[:] = first + rest
         used_devices: set[str] = set()
         for t in ("easy", "medium", "hard"):
@@ -371,10 +371,10 @@ class _Job:
                         break
                     if s.tier is not None or not self.can_take(t, s):
                         continue
-                    if prefer_fresh and set(s.cand.sites) & used_devices:
+                    if prefer_fresh and set(s.cand.golden_sites) & used_devices:
                         continue
                     self.place(s, t, s.rule_basis)
-                    used_devices.update(s.cand.sites)
+                    used_devices.update(s.cand.golden_sites)
         self.spares = [s for s in valid if s.tier is None]
 
     # ---- fallback + hard -------------------------------------------------------------------
@@ -400,7 +400,7 @@ class _Job:
         singles.sort(key=lambda s: s.n)
         rng = random.Random(f"{self.base}:compose")
         reserved = reserve_mediums([s for s in singles if s.tier is None], rng)
-        hard_sites: set[str] = {k for x in self.tiers["hard"] for k in x.cand.sites}
+        hard_sites: set[str] = {k for x in self.tiers["hard"] for k in x.cand.golden_sites}
         for idx in range(need):
             shape = shapes[idx % len(shapes)]
             first = reserved[idx] if idx < len(reserved) else None
@@ -413,7 +413,7 @@ class _Job:
             self.composites.append(entry)
             self.tiers["hard"].append(entry)
             self.used_keys.add(entry.edit_key)
-            hard_sites.update(k for c in entry.faults for k in c.sites)
+            hard_sites.update(k for c in entry.faults for k in c.golden_sites)
             self.log(f"{self.tag} + hard   {entry.n} {' + '.join(c.operator for c in entry.faults)} "
                      f"(severity {entry.severity:.3g})")
 

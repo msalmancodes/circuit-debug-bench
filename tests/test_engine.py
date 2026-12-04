@@ -11,7 +11,11 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import random
 import shutil
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -19,17 +23,19 @@ import pytest
 
 from conftest import FakeEvaluator, FakeList, make_candidate, scaled, toy_evaluator_factory
 from cdb import build
-from cdb.cache import EvalCache, cache_key
-from cdb.check_dataset import audit, compare
+from cdb.cache import EvalCache, cache_key, is_transient
+from cdb.check_dataset import audit, compare, defines_subckt, exponent_tokens
 from cdb.check_dataset import Report as AuditReport
-from cdb.composer import ComposeError, compose, token_roles
+from cdb.composer import (ComposeError, compatible, compose, rename_in_record, rename_value,
+                          token_roles)
 from cdb.config import load_config
 from cdb.difficulty import check_label, single_tier
 from cdb.driver import GenerationError, generate, symptom_signature
 from cdb.evaluators.base import EvalResult
 from cdb.faults import get_category
-from cdb.netlist.common import is_normalized, line_ops, normalize
-from cdb.writer import SCHEMA, normalize_log, write_global, write_job
+from cdb.netlist.common import (identifiers, is_normalized, line_ops, new_identifiers, normalize,
+                                rename_identifiers)
+from cdb.writer import SCHEMA, _fault_entry, normalize_log, write_global, write_job
 
 QUIET = lambda *_: None  # noqa: E731
 
@@ -225,6 +231,116 @@ def test_compose_renames_colliding_identifiers(toy_circuit):
     assert "newmodel" in fixed and "w" in fixed and {"xm9", "a", "d"} <= ren
 
 
+def test_rename_identifiers_token_boundaries():
+    m = {"n1": "n7"}
+    # a name that ends a sentence is renamed; dotted identifiers (x.n1, n1.x) stay intact
+    assert rename_identifiers(["split onto new net n1.", "(net n1)", "N1, n1;"], m) == \
+        ["split onto new net n7.", "(net n7)", "n7, n7;"]
+    assert rename_identifiers(["x.n1 n1.x n1.5 n10 n1_a n1"], m) == ["x.n1 n1.x n1.5 n10 n1_a n7"]
+    assert rename_identifiers(["XM1 n1 g s b model"], m) == ["XM1 n7 g s b model"]
+
+
+def test_rename_in_record_is_recursive():
+    rec = {"category": "connectivity", "operator": "open_net", "sites": ["top/XA", "top/n1"],
+           "nets": ["tail", "n1"], "blocks": ["n1"], "pool": "n1",
+           "description": "Net 'tail' broken: XA.s split onto new net n1.",
+           "args": {"old": "tail", "new": "n1", "attempt_seed": 5, "nested": {"x": ["n1", 3]},
+                    "edits": [{"op": "set_node", "elem": "XA", "term": 2, "old": "tail",
+                               "new": "n1"},
+                              {"op": "set_node", "elem": "XB", "term": 2, "old": "tail",
+                               "new": "n1"}]}}
+    out = rename_in_record(rec, {"n1": "n2"})
+    assert out["sites"] == ["top/XA", "top/n2"] and out["nets"] == ["tail", "n2"]
+    assert out["description"] == "Net 'tail' broken: XA.s split onto new net n2."
+    assert out["args"]["new"] == "n2" and [e["new"] for e in out["args"]["edits"]] == ["n2", "n2"]
+    assert [e["old"] for e in out["args"]["edits"]] == ["tail", "tail"]
+    assert out["args"]["nested"] == {"x": ["n2", 3]} and out["args"]["attempt_seed"] == 5
+    assert out["blocks"] == ["n1"] and out["pool"] == "n1"        # not identifiers: untouched
+    assert out["renamed"] == {"n1": "n2"}
+    assert rec["args"]["edits"][0]["new"] == "n1"                   # input not modified
+    assert rename_value(("n1", ["n1"]), {"N1": "n3"}) == ("n3", ["n3"])
+    assert rename_in_record(rec, {}) is rec
+
+
+def _new_nets_after(golden: str, rec: dict) -> set[str]:
+    return new_identifiers(golden, "\n".join(rec["netlist_after"]))
+
+
+def test_composite_connectivity_records_name_the_renamed_net():
+    """Two miller_200 connectivity singles that both introduce net n1: the composite renames the
+    second one's net, and its fault record (args, args.edits, description) names that net exactly
+    as netlist_after does."""
+    from cdb.circuit import Circuit
+    from cdb.faults.connectivity import ConnectivityFaults
+    circ = Circuit("miller_200")
+    g = circ.golden
+    stream = ConnectivityFaults().candidates(circ, random.Random("miller_200:test-rename"))
+    with_n1 = [c for c, _ in zip(stream, range(300)) if "n1" in new_identifiers(g, c.faulted_text)]
+    pair = comp = None
+    for a in with_n1:
+        for b in with_n1:
+            if a is b or b.operator != "open_net" or not b.description.endswith(" n1."):
+                continue
+            try:
+                comp = compose(g, [a.faulted_text, b.faulted_text])
+            except ComposeError:
+                continue
+            pair = (a, b)
+            break
+        if pair:
+            break
+    assert pair, "no composable pair of n1-introducing singles"
+    assert comp.renames[0] == {} and set(comp.renames[1]) == {"n1"}
+    fresh = comp.renames[1]["n1"]
+    assert fresh.lower() not in identifiers(g) and fresh != "n1"
+    gl = g.splitlines()
+    recs = [_fault_entry(c, ops, m, gl) for c, ops, m in zip(pair, comp.fault_ops, comp.renames)]
+    first, second = recs
+    assert _new_nets_after(g, first) == {"n1"}
+    assert _new_nets_after(g, second) == {fresh.lower()}
+    assert set(comp.text.split()) >= {"n1", fresh}
+    # the renamed record agrees with its own netlist_after everywhere
+    assert {e["new"] for e in second["args"]["edits"]} == {fresh}
+    assert second["description"].endswith(f" {fresh}.")
+    assert "n1" not in identifiers(second["description"] + "\n" + "\n".join(
+        str(v) for e in second["args"]["edits"] for v in e.values()))
+    assert "n1" not in second["nets"] and "n1" not in second["args"].values()
+    assert second["renamed"] == {"n1": fresh}
+    # the first constituent keeps n1
+    assert first["args"].get("new", "n1") == "n1" and "n1" in identifiers(first["description"])
+
+
+def test_composite_structural_duplicates_rename_copy_site():
+    """Two DAC duplicates whose copies both get the neutral name XR5: they touch different golden
+    devices (compatible), and the composite renames the second copy in sites and args.copy."""
+    from cdb.circuit import Circuit
+    from cdb.faults.structural import StructuralFaults
+    circ = Circuit("dac")
+    g = circ.golden
+    dups = {c.sites[0].split("/")[1]: c for c in
+            StructuralFaults().candidates(circ, random.Random("dac:2026")) if c.operator == "duplicate"}
+    a, b = dups["XR0"], dups["XR2"]
+    assert a.args["copy"] == b.args["copy"] == "XR5"
+    assert a.sites[1] == b.sites[1] == "switched_resistor_dac_5bit/XR5"      # shared fresh name
+
+    class S:
+        def __init__(self, cand):
+            self.cand, self.tier, self.rule_tier = cand, None, "medium"
+
+    assert compatible(S(a), S(b), strict=False)                # different golden devices
+    comp = compose(g, [a.faulted_text, b.faulted_text])
+    assert comp.renames[0] == {} and set(comp.renames[1]) == {"XR5"}
+    fresh = comp.renames[1]["XR5"]
+    recs = [_fault_entry(c, ops, m, g.splitlines())
+            for c, ops, m in zip((a, b), comp.fault_ops, comp.renames)]
+    assert recs[0]["sites"] == ["switched_resistor_dac_5bit/XR0", "switched_resistor_dac_5bit/XR5"]
+    assert recs[1]["sites"] == ["switched_resistor_dac_5bit/XR2", f"switched_resistor_dac_5bit/{fresh}"]
+    assert recs[1]["args"]["copy"] == fresh
+    assert [l.split()[0] for l in recs[1]["netlist_after"]] == [fresh]     # the inserted copy
+    names = [l.split()[0] for l in comp.text.splitlines() if not l.startswith(".")]
+    assert len(names) == len(set(names)) and {"XR5", fresh} <= set(names)
+
+
 def test_hard_combos_prefers_different_blocks(toy_circuit):
     import random
     from cdb.composer import hard_combos
@@ -372,7 +488,11 @@ def test_build_end_to_end_and_audit(built, toy_root, toy_cfg, tmp_path):
     assert rep.ok, rep.problems
     assert rep.counts[("toy", "fakeseq")] == Counter(easy=2, medium=2, hard=2)
     assert rep.counts[("toy", "fakeexh")] == Counter(easy=2, medium=2, hard=2)
-    assert not (tmp_path / "build" / "staging").exists()
+    assert not list((tmp_path / "build").glob("staging*"))         # staging-<pid> was published
+    assert not (tmp_path / "build" / build.LOCK_NAME).exists()      # lock released
+    assert not list(tmp_path.glob(".dataset.*"))
+    # timeouts and same-block composites are warnings, never failures
+    assert any("timing out" in w for w in rep.warnings), rep.warnings
     rep = audit(built, toy_cfg, toy_root, resim=2, evaluator_factory=toy_evaluator_factory)
     assert rep.ok, rep.problems
 
@@ -394,6 +514,13 @@ def test_build_is_byte_identical_and_cached(built, tmp_path, toy_root, toy_confi
     sims = {cols[1]: int(cols[7]) for cols in rows}
     # only the timed-out candidate is simulated again (never cached; first try + one retry)
     assert sims == {"fakeseq": 2, "fakeexh": 0}, rows
+    # the summary lists the skipped timed-out candidate and same-block hard instances
+    warn = [l for l in out.splitlines() if l.startswith("WARNING: toy/")]
+    assert any("timing out twice" in l and "#4 scale toy/R2" in l for l in warn), warn
+    n_same = sum(json.loads((p / "hidden" / "fault.json").read_text()).get("same_block") is True
+                 for p in (built / "toy").glob("toy-*-hard-*"))
+    if n_same:
+        assert f"same_block hard instances in this build: {n_same}" in out
 
 
 def _copy(ds: Path, tmp_path: Path, name: str) -> Path:
@@ -411,11 +538,43 @@ def _copy(ds: Path, tmp_path: Path, name: str) -> Path:
     ("extra_task_file", "task/ files differ"),
     ("hard_rule", "hard rule"),
     ("timing", "timings"),
+    ("golden_in_task_file", "is the golden netlist (equal after normalisation)"),
+    ("golden_as_circuit", "task/circuit.spi is the golden netlist"),
+    ("top_subckt_in_task_file", "defines the top subcircuit"),
+    ("exponent", "exponent notation"),
+    ("constituent_not_clear", "does not fail clearly on its own"),
+    ("constituent_missing_severity", "no numeric severity_max"),
+    ("reversed_inverse_patch", "inverse.patch does not apply"),
 ])
 def test_audit_catches_defects(built, toy_root, toy_cfg, tmp_path, defect, expect):
     ds = _copy(built, tmp_path, f"broken-{defect}")
     inst = ds / "toy" / "toy-fseq-easy-01"
     spi = inst / "task" / "circuit.spi"
+    golden = (ds / "toy" / "golden" / "circuit.spi").read_text()
+    composite = next(p for p in sorted((ds / "toy").glob("toy-*-hard-*"))
+                     if json.loads((p / "hidden" / "fault.json").read_text())["n_faults"] >= 2)
+    if defect == "golden_in_task_file":
+        # a commented, re-spaced copy of the golden is still the golden
+        (inst / "task" / "testbench" / "testbench.spi").write_text(
+            "* reference design\n" + golden.replace(" ", "   "))
+    elif defect == "golden_as_circuit":
+        spi.write_text(golden)
+    elif defect == "top_subckt_in_task_file":
+        (inst / "task" / "spec_reference.md").write_text(
+            "Hint:\n.subckt toy in out vdd vss vb\nR1 in n1 1k\n.ends toy\n")
+    elif defect == "exponent":
+        spi.write_text(spi.read_text().replace(" 1k\n", " 1e+03\n", 1))
+    elif defect in ("constituent_not_clear", "constituent_missing_severity"):
+        f = composite / "hidden" / "fault.json"
+        meta = json.loads(f.read_text())
+        if defect == "constituent_not_clear":
+            meta["constituent_symptoms"][1]["severity_max"] = 0.55
+        else:
+            del meta["constituent_symptoms"][0]["severity_max"]
+        f.write_text(json.dumps(meta, indent=2) + "\n")
+    elif defect == "reversed_inverse_patch":
+        # the forward patch stored as the inverse: batch-mode patch must not reverse-apply it
+        shutil.copy(inst / "hidden" / "forward.patch", inst / "hidden" / "inverse.patch")
     if defect == "comment":
         spi.write_text("* the fault is on R3\n" + spi.read_text())
     elif defect == "dup_name":
@@ -443,6 +602,29 @@ def test_audit_catches_defects(built, toy_root, toy_cfg, tmp_path, defect, expec
     rep = audit(ds, toy_cfg, toy_root)
     assert not rep.ok
     assert any(expect in p for p in rep.problems), rep.problems
+
+
+def test_audit_same_block_is_a_warning(built, toy_root, toy_cfg, tmp_path):
+    ds = _copy(built, tmp_path, "same-block")
+    composite = next(p for p in sorted((ds / "toy").glob("toy-*-hard-*"))
+                     if json.loads((p / "hidden" / "fault.json").read_text())["n_faults"] >= 2)
+    f = composite / "hidden" / "fault.json"
+    meta = json.loads(f.read_text())
+    meta["same_block"] = True
+    f.write_text(json.dumps(meta, indent=2) + "\n")
+    rep = audit(ds, toy_cfg, toy_root)
+    assert rep.ok, rep.problems
+    assert any(composite.name in w and "same_block" in w for w in rep.warnings), rep.warnings
+
+
+def test_audit_helpers():
+    # a spec's interface skeleton is not a definition; a body with devices is
+    assert defines_subckt(".subckt top a b\n...\n.ends top\n", {"top"}) is None
+    assert defines_subckt("```spice\n.SUBCKT Top a b\nR1 a b 1k\n.ends\n```", {"top"}) == "Top"
+    assert defines_subckt(".subckt helper a b\nR1 a b 1k\n.ends\n", {"top"}) is None
+    assert exponent_tokens("R1 a b 1e+03\nXM1 d g s b nfet w=2.5E-6 l=0.15\nV1 a 0 PULSE(0 1 1e-9)") \
+        == ["1e+03", "2.5E-6", "1e-9"]
+    assert exponent_tokens("R1 a b 1k\nXQ1 e1 b c npn m=2\n* 1e+05 in a comment") == []
 
 
 def test_audit_cli_exit_code(built, toy_root, toy_config_path, tmp_path):
@@ -487,8 +669,121 @@ def test_atomic_publish_and_partial_build(tmp_path, toy_root, toy_config_path, f
                     evaluator_factory=toy_evaluator_factory)
     assert rc == 1
     assert tree_digest(ds) == digest_before
-    assert (tmp_path / "build" / "staging" / "toy").is_dir()
+    assert (tmp_path / "build" / f"staging-{os.getpid()}" / "toy").is_dir()   # per-process staging
+    assert not (tmp_path / "build" / build.LOCK_NAME).exists()                 # released on failure
     assert not list(tmp_path.glob(".dataset.*"))
+
+
+def _dead_pid() -> int:
+    p = subprocess.Popen([sys.executable, "-c", "pass"])
+    p.wait()
+    assert not build.pid_alive(p.pid)
+    return p.pid
+
+
+@pytest.fixture
+def live_pid():
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    yield p.pid
+    p.kill()
+    p.wait()
+
+
+def test_publish_lock_exclusive_stale_and_released(tmp_path, live_pid):
+    path = tmp_path / "build" / build.LOCK_NAME
+    # free lock: created with our pid, released (removed) on exit, also after an exception
+    with pytest.raises(RuntimeError):
+        with build.PublishLock(path, timeout=1):
+            assert path.read_text().split() == [str(os.getpid())]
+            raise RuntimeError("boom")
+    assert not path.exists()
+    # held by a live process: waits, then times out; the holder's lock is untouched
+    path.write_text(f"{live_pid}\n")
+    with pytest.raises(build.LockTimeout):
+        build.PublishLock(path, timeout=0.3, poll=0.05).acquire()
+    assert path.read_text().split() == [str(live_pid)]
+    # held by a dead process: stale, taken over
+    path.write_text(f"{_dead_pid()}\n")
+    lock = build.PublishLock(path, timeout=1).acquire()
+    assert lock.held and path.read_text().split() == [str(os.getpid())]
+    lock.release()
+    assert not path.exists()
+    # a lock that is not ours is never removed by release()
+    path.write_text(f"{live_pid}\n")
+    other = build.PublishLock(path)
+    other.held = True
+    other.release()
+    assert path.exists()
+
+
+def test_build_waits_for_live_publish_lock(tmp_path, toy_root, toy_config_path, fake_categories,
+                                           live_pid):
+    ds = tmp_path / "dataset"
+    lock = tmp_path / "build" / build.LOCK_NAME
+    lock.parent.mkdir(parents=True)
+    lock.write_text(f"{live_pid}\n")
+    rc = build.main(build_args(tmp_path, toy_root, toy_config_path, ds, "--categories", "fakeseq",
+                               "--lock-timeout", "0.3"), evaluator_factory=toy_evaluator_factory)
+    assert rc == 3 and not ds.exists()
+    assert lock.read_text().split() == [str(live_pid)]
+    assert not list((tmp_path / "build").glob("staging*"))      # nothing staged without the lock
+    # once the holder is gone (stale lock), the build proceeds and cleans up
+    lock.write_text(f"{_dead_pid()}\n")
+    rc = build.main(build_args(tmp_path, toy_root, toy_config_path, ds, "--categories", "fakeseq"),
+                    evaluator_factory=toy_evaluator_factory)
+    assert rc == 0 and (ds / "toy" / "toy-fseq-easy-01").is_dir() and not lock.exists()
+
+
+def test_interrupted_publish_is_recovered(tmp_path, toy_root, toy_config_path, fake_categories):
+    ds = tmp_path / "dataset"
+    rc = build.main(build_args(tmp_path, toy_root, toy_config_path, ds, "--categories", "fakeseq"),
+                    evaluator_factory=toy_evaluator_factory)
+    assert rc == 0
+    (ds / "parameter").mkdir()
+    (ds / "parameter" / "keep.txt").write_text("legacy\n")
+    digest_before = tree_digest(ds)
+    # a publish killed between its two renames: dataset/ missing, .dataset.old-<pid> left over
+    dead = _dead_pid()
+    os.replace(ds, tmp_path / f".dataset.old-{dead}")
+    (tmp_path / f".dataset.new-{dead}").mkdir()
+    stale_staging = tmp_path / "build" / f"staging-{dead}"
+    stale_staging.mkdir(parents=True)
+    notes = build.recover(ds)
+    assert ds.is_dir() and tree_digest(ds) == digest_before
+    assert any("restored" in n for n in notes)
+    assert not list(tmp_path.glob(".dataset.*"))
+    # the next build would have done the same before staging (and drops stale staging folders)
+    os.replace(ds, tmp_path / f".dataset.old-{dead}")
+    rc = build.main(build_args(tmp_path, toy_root, toy_config_path, ds, "--categories", "fakeexh"),
+                    evaluator_factory=toy_evaluator_factory)
+    assert rc == 0
+    assert (ds / "parameter" / "keep.txt").read_text() == "legacy\n"     # carried over, not lost
+    assert (ds / "toy" / "toy-fseq-easy-01").is_dir() and (ds / "toy" / "toy-fexh-easy-01").is_dir()
+    assert not stale_staging.exists() and not list(tmp_path.glob(".dataset.*"))
+
+
+def test_publish_restores_old_dataset_when_interrupted(tmp_path, monkeypatch):
+    ds, staging = tmp_path / "dataset", tmp_path / "build" / "staging-1"
+    (ds / "a").mkdir(parents=True)
+    (ds / "a" / "f").write_text("old\n")
+    (staging / "a").mkdir(parents=True)
+    (staging / "a" / "f").write_text("new\n")
+    real = os.replace
+    calls = {"n": 0}
+
+    def flaky(src, dst):
+        calls["n"] += 1
+        if calls["n"] == 3:                      # staging->new, dataset->old, new->dataset
+            raise KeyboardInterrupt
+        return real(src, dst)
+
+    monkeypatch.setattr(build.os, "replace", flaky)
+    with pytest.raises(KeyboardInterrupt):
+        build.publish(staging, ds)
+    monkeypatch.setattr(build.os, "replace", real)
+    assert (ds / "a" / "f").read_text() == "old\n"
+    assert not list(tmp_path.glob(".dataset.*"))                        # .new-<pid> cleaned up
+    assert build.recover(ds) == []
 
 
 def test_env_filters(monkeypatch, toy_cfg):
@@ -527,6 +822,59 @@ def test_cache_atomic_and_truncated_entries(toy_circuit, tmp_path):
     t = EvalResult("toy", "fake", simulated=False, all_pass=False, checks=[], timed_out=True)
     k2 = cache_key("x", "y")
     assert not cache.put(k2, t) and cache.get(k2) is None
+
+
+def _res(**kw) -> EvalResult:
+    return EvalResult(**{"circuit": "toy", "evaluator": "fake", "simulated": False,
+                         "all_pass": False, "checks": [], **kw})
+
+
+def _sims(*rcs) -> list[dict]:
+    return [{"bench": f"b{i}", "case": "tt", "returncode": rc} for i, rc in enumerate(rcs)]
+
+
+@pytest.mark.parametrize("result", [
+    _res(timed_out=True, error="timeout after 900 s", sims=_sims(-9)),
+    _res(error="simulation failed to start: OSError: [Errno 24] Too many open files", sims=_sims(-1)),
+    _res(error="evaluation error: MemoryError: "),
+    _res(error="ngspice exit code -9", sims=_sims(-9)),                       # killed
+    _res(error="1 of 2 ngspice runs failed (first: b1/tt exit -11)", sims=_sims(0, -11)),
+], ids=["timeout", "failed_to_start", "evaluation_error", "killed", "one_run_killed"])
+def test_transient_results_are_never_cached(result, toy_circuit, tmp_path):
+    from cdb.parallel import Evaluation
+    assert is_transient(result)
+    cache = EvalCache(tmp_path / "cache")
+    k = cache_key("netlist", "key")
+    assert not cache.put(k, result, "netlist") and cache.get(k) is None
+    # nor through Evaluation (the next request re-evaluates)
+    calls = []
+
+    def evaluate(text):
+        calls.append(text)
+        return result
+    evaluate.cache_key = lambda: "transient-v1"
+    ev = Evaluation(toy_circuit, cache=cache, evaluate_fn=evaluate)
+    ev.evaluate("netlist")
+    ev.evaluate("netlist")
+    assert len(calls) == 2 and ev.stats["cache_hits"] == 0
+    assert not list((tmp_path / "cache").rglob("eval.json"))
+
+
+def test_deterministic_failures_are_cached_and_stale_transients_ignored(tmp_path):
+    cache = EvalCache(tmp_path / "cache")
+    bad = _res(error="ngspice exit code 1", sims=_sims(1))                 # a broken netlist
+    fatal = _res(error="fatal: timestep too small", sims=_sims(0))
+    for i, r in enumerate((bad, fatal)):
+        assert not is_transient(r)
+        k = cache_key(f"n{i}", "key")
+        assert cache.put(k, r, "n") and cache.get(k) is not None
+    # an entry with a killed run (written by an older version) is treated as a miss
+    k = cache_key("n0", "key")
+    f = tmp_path / "cache" / k[:2] / k / "eval.json"
+    meta = json.loads(f.read_text())
+    meta["result"]["sims"][0]["returncode"] = -9
+    f.write_text(json.dumps(meta))
+    assert cache.get(k) is None
 
 
 def test_line_ops_roundtrip(toy_circuit):

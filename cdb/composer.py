@@ -25,7 +25,8 @@ from dataclasses import dataclass
 from typing import Iterator, Sequence
 
 from cdb.netlist.common import (apply_line_ops, fresh_name, identifiers, is_normalized, line_ops,
-                                new_identifiers, rename_identifiers, touched_lines)
+                                new_identifiers, rename_identifiers, rename_text, token_pattern,
+                                touched_lines)
 
 
 class ComposeError(ValueError):
@@ -94,7 +95,7 @@ def token_roles(lines: Sequence[str]) -> tuple[set[str], set[str]]:
 
 
 def _spelling(lines: Sequence[str], name: str) -> str:
-    pat = re.compile(r"(?<![\w.#!])(" + re.escape(name) + r")(?![\w.#!])", re.I)
+    pat = token_pattern([name])
     for line in lines:
         m = pat.search(line)
         if m:
@@ -153,20 +154,37 @@ def compose(golden: str, texts: Sequence[str]) -> Composite:
     return Composite(text=text, fault_ops=all_ops, renames=renames)
 
 
+def rename_value(obj, mapping: dict[str, str]):
+    """Apply ``mapping`` (whole identifier tokens, case-insensitive) to every string inside
+    ``obj``, recursing through dicts (values only, keys are field names), lists and tuples."""
+    if not mapping:
+        return obj
+    if isinstance(obj, str):
+        return rename_text(obj, mapping)
+    if isinstance(obj, dict):
+        return {k: rename_value(v, mapping) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(rename_value(v, mapping) for v in obj)
+    return obj
+
+
+def rename_site(site: str, mapping: dict[str, str]) -> str:
+    """``"<scope>/<instance>"``: only the instance part can be a renamed (new) identifier."""
+    scope, sep, inst = site.rpartition("/")
+    return f"{scope}{sep}{rename_text(inst, mapping)}"
+
+
 def rename_in_record(record: dict, mapping: dict[str, str]) -> dict:
-    """Apply a constituent's renaming to its fault record (sites, nets, description, args)."""
+    """Apply a constituent's renaming to its fault record: sites (instance part), nets, the
+    description and ``args`` recursively (e.g. connectivity ``args["edits"][i]["new"]``,
+    structural ``args["copy"]``). Category, operator, blocks, pool and keys are left alone."""
     if not mapping:
         return record
-
-    def ren(s: str) -> str:
-        return rename_identifiers([s], mapping)[0]
-
     out = dict(record)
-    out["sites"] = ["/".join(ren(p) if i == len(site.split("/")) - 1 else p
-                             for i, p in enumerate(site.split("/"))) for site in record.get("sites", [])]
-    out["nets"] = [ren(n) for n in record.get("nets", [])]
-    out["description"] = ren(record.get("description", ""))
-    out["args"] = {k: (ren(v) if isinstance(v, str) else v) for k, v in (record.get("args") or {}).items()}
+    out["sites"] = [rename_site(s, mapping) for s in record.get("sites", [])]
+    out["nets"] = rename_value(list(record.get("nets", [])), mapping)
+    out["description"] = rename_text(record.get("description", ""), mapping)
+    out["args"] = rename_value(dict(record.get("args") or {}), mapping)
     out["renamed"] = dict(mapping)
     return out
 
@@ -176,9 +194,16 @@ def top_blocks(single) -> set[str]:
     return {b.split(".")[0] for b in (single.cand.blocks or []) if b}
 
 
+def devices(single) -> set[str]:
+    """Golden devices a single touches (``Candidate.golden_sites``: its sites minus devices the
+    fault inserts itself, e.g. a duplicate's copy, whose fresh name another fault may reuse)."""
+    cand = single.cand
+    return set(getattr(cand, "golden_sites", cand.sites))
+
+
 def compatible(a, b, strict: bool = True) -> bool:
     """Different devices, and (``strict``) different functional blocks when both are known."""
-    if set(a.cand.sites) & set(b.cand.sites):
+    if devices(a) & devices(b):
         return False
     if not strict:
         return True
@@ -195,8 +220,8 @@ def reserve_mediums(spares: Sequence, rng: random.Random) -> list:
     taken: set[str] = set()
     out = []
     for s in spares:
-        if is_medium(s) and not (set(s.cand.sites) & taken):
-            taken.update(s.cand.sites)
+        if is_medium(s) and not (devices(s) & taken):
+            taken.update(devices(s))
             out.append(s)
     rng.shuffle(out)
     return out
@@ -211,7 +236,7 @@ def hard_combos(singles: Sequence, shape: int, rng: random.Random, *, first=None
     first; only when those run out are same-block combos (still on different devices) proposed."""
     exclude = exclude or set()
     hard_sites = hard_sites or set()
-    pool = [s for s in singles if s not in exclude and not (set(s.cand.sites) & hard_sites)]
+    pool = [s for s in singles if s not in exclude and not (devices(s) & hard_sites)]
     if len(pool) < shape:
         return
     tried: set[frozenset] = set()

@@ -14,6 +14,11 @@ Values below the SKY130 minimum sizes are not realistic devices and are skipped
 must stay >= 1. Identical parallel devices (same nodes, model and parameters, e.g. the unit
 BJTs of a bandgap) form one site: editing any one of them is the same fault.
 
+New values are written in the old token's style (``format_value``: same SI suffix, no exponent
+notation unless the old token used it, a decimal point if it had one, at most 4 significant
+figures), so the edited token does not stand out. Legacy wrote ``%.4g`` (``l=4e+04``, ``w=2``
+for ``w=1.0`` x 2); only the spelling of those values changed, not the values or the order.
+
 The category only proposes candidates (``strategy = "exhaustive"``: the set is small, every
 candidate is simulated). Order is the legacy one: device order in the golden, then parameter
 (``w``, ``l``, ``m`` / ``value``), then factor. Selection, acceptance, de-duplication by

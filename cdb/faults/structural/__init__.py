@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING, Iterator
 from cdb.faults.base import Candidate, FaultCategory
 from cdb.faults.structural import operators
 from cdb.faults.structural.circuits_config import CONFIGS, CircuitConfig, config_for
-from cdb.faults.structural.operators import Fault
+from cdb.faults.structural.operators import Fault, legacy_fault_id, original_sites
 
 if TYPE_CHECKING:  # pragma: no cover
     from cdb.circuit import Circuit
@@ -65,10 +65,9 @@ def draw_order(pool: list[tuple[str, object]], rng: random.Random) -> list[tuple
 
 
 def legacy_fid(c: Candidate) -> str:
-    """The legacy fault id of a candidate (``generation_log.jsonl`` ``fid``)."""
-    args = {k: v for k, v in c.args.items() if k != "copy"}
-    arg = ",".join(f"{k}={v}" for k, v in sorted(args.items()))
-    return f"{c.operator}:{'+'.join(c.sites)}" + (f":{arg}" if arg else "")
+    """The legacy fault id of a candidate (``generation_log.jsonl`` ``fid``); a duplicate's copy
+    site is not part of it."""
+    return legacy_fault_id(c.operator, c.sites, c.args)
 
 
 class StructuralFaults(FaultCategory):
@@ -125,6 +124,9 @@ class StructuralFaults(FaultCategory):
 
     # ------------------------------------------------------------------ helpers
     def _candidate(self, cfg: CircuitConfig, pool: str, f: Fault) -> Candidate:
+        # One block per site; a duplicate's copy (not in the golden) is in its original's block.
+        orig = original_sites(f.sites, f.args)
+        blocks = [cfg.block(k if k in orig else orig[0]) for k in f.sites]
         return Candidate(
             operator=f.op,
             sites=list(f.sites),
@@ -133,7 +135,8 @@ class StructuralFaults(FaultCategory):
             category=self.name,
             nets=[],
             args=dict(f.args),
-            blocks=[cfg.block(k) for k in f.sites],
+            blocks=blocks,
+            new_sites=[k for k in f.sites if k not in orig],
             pool=pool,
             bias_net=False,
             shared_subckt=any(cfg.non_local(k) for k in f.sites),

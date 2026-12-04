@@ -22,7 +22,7 @@ from concurrent.futures import Future, ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
 
-from cdb.cache import EvalCache, cache_key
+from cdb.cache import EvalCache, cache_key, is_transient
 from cdb.evaluators.base import EvalResult
 
 
@@ -157,7 +157,7 @@ class Evaluation:
 
     def _store(self, key: str | None, text: str, result: EvalResult) -> None:
         self.stats["simulated"] += 1
-        if key is not None and not result.timed_out:
+        if key is not None and not is_transient(result):     # timeouts, killed runs, crashes
             self.cache.put(key, result, text)
 
     def _compute(self, text: str) -> EvalResult:

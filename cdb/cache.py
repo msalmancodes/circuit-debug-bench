@@ -3,11 +3,15 @@
     key   = sha256(netlist_text + "\\0" + evaluator.cache_key())
     entry = work/cache/<key[:2]>/<key>/{eval.json, logs/<name>.log, circuit.spi}
 
-The evaluator's ``cache_key()`` covers its id, bench/testbench/spec files and the toolchain
-fingerprint, so a toolchain change never reuses old results.
+The evaluator's ``cache_key()`` covers its id, bench/testbench/spec files, the toolchain
+fingerprint, the evaluator implementation (source hash) and the config ``acceptance`` section, so
+a toolchain, code or acceptance-rule change never reuses old results.
 
 Rules:
-  * timed-out results are never stored (``put`` ignores them);
+  * transient failures are never stored (``put`` ignores them) and never served (``get`` treats a
+    stored one as a miss): timed-out results, results whose error starts with
+    ``TRANSIENT_ERRORS`` ("simulation failed to start", "evaluation error"), and results with a
+    negative ngspice return code (killed by a signal) -- see ``is_transient``;
   * an entry is written into a temporary sibling folder and moved into place with ``os.replace``,
     so a crash never leaves a half-written entry under the final name;
   * ``get`` treats anything unreadable (truncated JSON, missing log, wrong key) as a miss.
@@ -26,10 +30,26 @@ from cdb.evaluators.base import EvalResult
 from cdb.paths import WORK_DIR
 
 CACHE_FORMAT = 1
+TRANSIENT_ERRORS = ("simulation failed to start", "evaluation error")
 
 
 def cache_key(netlist_text: str, evaluator_key: str) -> str:
     return hashlib.sha256((netlist_text + "\0" + evaluator_key).encode()).hexdigest()
+
+
+def is_transient(result: EvalResult) -> bool:
+    """A result that says more about the machine than about the netlist (must not be cached):
+    a timeout, a run that could not start or an evaluator exception, or an ngspice process that
+    was killed (negative return code)."""
+    if result.timed_out:
+        return True
+    if str(result.error or "").startswith(TRANSIENT_ERRORS):
+        return True
+    for s in result.sims or []:
+        rc = s.get("returncode") if isinstance(s, dict) else None
+        if isinstance(rc, int) and not isinstance(rc, bool) and rc < 0:
+            return True
+    return False
 
 
 def safe_log_name(name: str) -> str:
@@ -62,13 +82,13 @@ class EvalCache:
             result = EvalResult.from_dict(meta["result"], logs=logs)
         except (OSError, ValueError, KeyError, TypeError):
             return None
-        if result.timed_out:
+        if is_transient(result):            # e.g. written by an older version: recompute
             return None
         return result
 
     # ------------------------------------------------------------------ write
     def put(self, key: str, result: EvalResult, netlist_text: str | None = None) -> bool:
-        if not self.enabled or result.timed_out:
+        if not self.enabled or is_transient(result):
             return False
         final = self._dir(key)
         final.parent.mkdir(parents=True, exist_ok=True)

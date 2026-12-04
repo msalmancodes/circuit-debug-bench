@@ -15,8 +15,11 @@ No operator introduces a new net or touches a device other than the one(s) named
 
 Differences from legacy: ``duplicate`` names the copy with a neutral fresh name
 (``cdb.netlist.common.family_name(<original name>, <every identifier in the netlist>)``, e.g.
-XRT -> XRT1) instead of ``<name>_dup``, and records it as ``args["copy"]``. Hard (multi-fault)
-composition is no longer done here; the shared composer merges accepted singles.
+XRT -> XRT1) instead of ``<name>_dup``, and records it as ``args["copy"]``. Its ``sites`` (the
+localisation ground truth) are both the original and the copy (``"<scope>/<copy name>"``): the
+two lines are identical up to the name, so removing either one repairs the fault. The legacy fault
+id (``Fault.fid``) still names the original only. Hard (multi-fault) composition is no longer done
+here; the shared composer merges accepted singles.
 """
 
 from __future__ import annotations
@@ -49,13 +52,27 @@ class Fault:
 
     @property
     def fid(self) -> str:
-        """Legacy fault id (``args["copy"]`` is a rendering detail, not part of the identity)."""
-        args = {k: v for k, v in self.args.items() if k != "copy"}
-        arg = ",".join(f"{k}={v}" for k, v in sorted(args.items()))
-        return f"{self.op}:{'+'.join(self.sites)}" + (f":{arg}" if arg else "")
+        """Legacy fault id (``args["copy"]`` and the copy's site are rendering details, not part
+        of the identity)."""
+        return legacy_fault_id(self.op, self.sites, self.args)
 
     def apply(self, net: Netlist) -> str:
         return render_edits(net, self.edits)
+
+
+def original_sites(sites: list[str], args: dict) -> list[str]:
+    """``sites`` without the inserted copy of a ``duplicate`` (``"<scope>/<args['copy']>"``)."""
+    copy_name = str(args.get("copy") or "").lower()
+    if not copy_name:
+        return list(sites)
+    return [s for s in sites if s.rpartition("/")[2].lower() != copy_name]
+
+
+def legacy_fault_id(op: str, sites: list[str], args: dict) -> str:
+    """The legacy structural fault id ``op:site[+site][:k=v,...]`` over the original sites."""
+    rest = {k: v for k, v in args.items() if k != "copy"}
+    arg = ",".join(f"{k}={v}" for k, v in sorted(rest.items()))
+    return f"{op}:{'+'.join(original_sites(sites, args))}" + (f":{arg}" if arg else "")
 
 
 def _replace(el: Element, new: Element) -> Edit:
@@ -130,7 +147,8 @@ def duplicate(net: Netlist, key: str) -> Fault:
     new = copy.deepcopy(el)
     # Neutral name (never "<name>_dup", which gives the fault away); unique in the whole netlist.
     new.name = family_name(el.name, identifiers(net.text))
-    return Fault("duplicate", [key], {"copy": new.name},
+    # Either line can be removed to repair it, so both are localisation ground truth.
+    return Fault("duplicate", [key, f"{el.scope}/{new.name}"], {"copy": new.name},
                  [Edit("insert_after", el.line_no, new.render())],
                  [el.render()], [el.render(), new.render()],
                  f"{el.name} is duplicated in parallel (copy-paste error)")

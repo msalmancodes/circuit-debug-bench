@@ -18,6 +18,11 @@ exited 0) is a discrete failure (``severity = inf``), as on the structural branc
 ``violation = severity = 0``. A failing check whose computed normalised violation is negative
 (possible only for the DAC power check when the *minimum* power is negative) is clamped to 0.
 
+A result is ``simulated`` only when every ngspice run exited 0 (and, flash, produced raw data)
+and no run log matches a fatal pattern (``cdb.evaluators.base.FATAL``, shared with the metric
+backend; "singular matrix" is not fatal). Otherwise ``simulated=False`` with ``error`` naming the
+first offending run; the checks are kept as the verifier computed them.
+
 Concurrency: ``FI_WORKERS`` ngspice runs execute in threads inside one ``evaluate`` call. The DAC
 verifier module keeps ``DESIGN``/``MODEL`` in module globals, so ``DacEvaluator.evaluate`` is
 guarded by a process-wide lock. Use one evaluator instance per process (parallelise across
@@ -36,7 +41,7 @@ import threading
 from pathlib import Path
 
 from cdb import sim, toolchain
-from cdb.evaluators.base import ADB_MARGIN, INF, Check, EvalResult, Evaluator
+from cdb.evaluators.base import ADB_MARGIN, INF, Check, EvalResult, Evaluator, fatal_error
 
 VARIANT = "continuous"          # every ADB bench is written against the continuous library
 FLASH_ONE_WRONG_CODE_SEVERITY = 3.0
@@ -130,6 +135,22 @@ def _num_or_none(x):
     return x
 
 
+def fatal_runs(logs: dict[str, str]) -> list[tuple[str, str]]:
+    """``[(log name, "fatal: <pattern>"), ...]`` for every run log matching a fatal pattern."""
+    out = []
+    for name, log in logs.items():
+        why = fatal_error(log)
+        if why:
+            out.append((name, why))
+    return out
+
+
+def fatal_message(fatal: list[tuple[str, str]]) -> str:
+    name, why = fatal[0]
+    more = f" (+{len(fatal) - 1} more run(s))" if len(fatal) > 1 else ""
+    return f"{why} in the {name.replace('__', '/')} log{more}"
+
+
 class _AdbEvaluator(Evaluator):
     id = "adb"
     tag = "adb"
@@ -153,7 +174,9 @@ class _AdbEvaluator(Evaluator):
             p = self.vdir / name
             if p.is_file():
                 h.update(name.encode() + b"\0" + p.read_bytes() + b"\0")
-        h.update(toolchain.fingerprint(VARIANT)["sha16"].encode())
+        h.update(toolchain.fingerprint(VARIANT)["sha16"].encode() + b"\0")
+        for part in self.common_key_parts():
+            h.update(part.encode() + b"\0")
         return h.hexdigest()[:16]
 
     def _ngspice(self, deck: str, netlist: str, deck_name: str, want_raw: bool = False):
@@ -375,14 +398,20 @@ class DacEvaluator(_AdbEvaluator):
         checks = [_check(n, bool(res[n][1]), str(res[n][2]), viol.get(n),
                          value=_num_or_none(vals.get(n)), limit=self.LIMITS.get(n, ""))
                   for n in v.CHECK_NAMES]
-        simulated = bool(sims) and all(s["returncode"] == 0 for s in sims) and not timed_out
+        fatal = fatal_runs(logs)
+        simulated = (bool(sims) and all(s["returncode"] == 0 for s in sims) and not timed_out
+                     and not fatal)
         error = None
         if timed_out:
             error = f"timeout ({self.timeout:g} s) in {', '.join(timed_out)}"
-        elif not simulated:
+        elif any(s["returncode"] != 0 for s in sims):
             bad = [s for s in sims if s["returncode"] != 0]
             error = (f"{len(bad)} of {len(sims)} ngspice runs failed "
                      f"(first: {bad[0]['bench']}/{bad[0]['case']} exit {bad[0]['returncode']})")
+        elif fatal:
+            error = fatal_message(fatal)
+        elif not simulated:
+            error = "no ngspice run"
         return EvalResult(
             circuit=self.circuit.name, evaluator=self.id, simulated=simulated,
             all_pass=simulated and all(c.passed for c in checks), checks=checks,
@@ -498,14 +527,19 @@ class FlashEvaluator(_AdbEvaluator):
                          value=_num_or_none(values.get(c.name)), limit=self.LIMITS.get(c.name, ""),
                          severity=sev.get(c.name))
                   for c in checks_v]
+        fatal = fatal_runs(logs)
         simulated = (bool(sims) and all(s["returncode"] == 0 for s in sims)
-                     and all(parsed.values()) and not timed_out)
+                     and all(parsed.values()) and not timed_out and not fatal)
         error = None
+        bad = [s["bench"] for s in sims if s["returncode"] != 0 or not parsed[s["bench"]]]
         if timed_out:
             error = f"timeout ({self.timeout:g} s) in {', '.join(timed_out)}"
-        elif not simulated:
-            bad = [s["bench"] for s in sims if s["returncode"] != 0 or not parsed[s["bench"]]]
+        elif bad:
             error = "ngspice run failed or produced no raw data: " + ", ".join(bad)
+        elif fatal:
+            error = fatal_message(fatal)
+        elif not simulated:
+            error = "no ngspice run"
         light = {k: x for k, x in metrics.items() if not k.endswith("_codes") or k == "transfer_codes"}
         return EvalResult(
             circuit=self.circuit.name, evaluator=self.id, simulated=simulated,

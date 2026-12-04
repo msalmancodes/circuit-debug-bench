@@ -240,6 +240,78 @@ def test_cache_key_tracks_spec_and_toolchain(monkeypatch):
     assert len(d1) == 16 and d1 != k3
 
 
+@pytest.mark.parametrize("name, backend", [("miller_200", "metric.py"), ("dac", "adb.py"),
+                                           ("flash_adc", "adb.py")])
+def test_cache_key_tracks_implementation_and_acceptance(monkeypatch, tmp_path, name, backend):
+    """Changing evaluator code (base, backend, sim, toolchain) or the acceptance config section
+    changes every evaluator's cache key, so stale cached results are never reused."""
+    from cdb.evaluators import base as base_mod
+    monkeypatch.setattr(toolchain, "fingerprint", lambda variant="continuous": {"sha16": "aaaa"})
+    cfg = {"acceptance": {"min_measured_fraction": 0.5}}
+    monkeypatch.setattr(toolchain, "config", lambda: cfg)
+    ev = Circuit(name).evaluator
+    files = base_mod.implementation_files(ev)
+    assert [p.name for p in files] == ["base.py", backend, "sim.py", "toolchain.py"]
+    assert all(p.is_file() for p in files)
+    # stand-in for an edit of one of those source files
+    src = tmp_path / backend
+    src.write_text("# v1\n")
+    monkeypatch.setattr(base_mod, "implementation_files", lambda e: files[:1] + [src] + files[2:])
+    k1 = ev.cache_key()
+    src.write_text("# v2\n")
+    k2 = ev.cache_key()
+    cfg["acceptance"] = {"min_measured_fraction": 0.6}
+    k3 = ev.cache_key()
+    assert len({k1, k2, k3}) == 3
+    src.write_text("# v1\n")
+    cfg["acceptance"] = {"min_measured_fraction": 0.5}
+    assert ev.cache_key() == k1                                   # deterministic
+
+
+_DAC_NOMINAL_ROW = {"name": "tt_1p80v_27c", "inl_lsb_max": 3.680444453628498,
+                    "dnl_lsb_max": 3.736109054698868, "monotonic": False,
+                    "zero_code_error_v": 8.732777e-05, "full_scale_error_v": 0.011754000000000042,
+                    "power_avg_w": 0.0006833328}
+
+
+@pytest.mark.parametrize("log, fatal", [
+    ("doAnalyses: TRAN:  Timestep too small; time = 1.2e-09\ntran simulation(s) aborted\n", True),
+    ("Error: Could not find include file x.spi\n", True),
+    ("Warning: singular matrix:  check node xdut.q3\n", False),      # seen in accepted runs
+    ("Note: no compatibility mode selected\n", False),
+])
+def test_dac_fatal_log_patterns(monkeypatch, log, fatal):
+    """The ADB backend applies the metric backend's fatal-pattern list to every run log."""
+    ev = Circuit("dac").evaluator
+    monkeypatch.setattr(ev, "_run", lambda bench, case, netlist:
+                        (dict(_DAC_NOMINAL_ROW), sim.SimRun(0, log, None, False)))
+    r = ev.evaluate("* netlist\n")
+    assert r.simulated is (not fatal) and not r.all_pass
+    if fatal:
+        assert r.error.startswith("fatal: ") and "code_ramp/tt_1p80v_27c" in r.error
+        assert not r.clear_failure()                              # never accepted as a fault
+    else:
+        assert r.error is None and r.clear_failure()
+
+
+def test_flash_fatal_log_pattern_does_not_simulate(monkeypatch):
+    ev = Circuit("flash_adc").evaluator
+    codes = list(range(16))
+    codes[3], codes[9] = 4, 10
+
+    def fake_run(name, netlist, record):
+        record(name, sim.SimRun(0, "Error: timestep too small\n", "raw", False), True)
+        return {"time": [0.0]}
+
+    monkeypatch.setattr(ev, "_run", fake_run)
+    monkeypatch.setattr(ev.v, "extract_metrics_for_transfer", lambda *a, **k: {
+        "transfer_codes": codes, "transfer_error_count": 2, "missing_codes": 2})
+    r = ev.evaluate(Circuit("flash_adc").golden)
+    assert not r.simulated and not r.all_pass and not r.clear_failure()
+    assert r.error == "fatal: timestep too small in the transfer/tt log"
+    assert r.sims == [{"bench": "transfer", "case": "tt", "returncode": 0}]
+
+
 # --------------------------------------------------------------------------- toolchain / sim
 @pytest.fixture
 def fake_toolchain(tmp_path, monkeypatch):
