@@ -1,0 +1,43 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * miller_200 reduced testbench: nominal tt / 1.8 v / 27 c.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC output_common_mode_error_v 0.9
+METRIC power_w 0.000272474
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 901
+dc_gain_db          =  -1.61410e+02
+ meas ac ugb_hz when vdb(loop_gain)=0 fall=1 failed!
+
+ meas ac phase_at_ugb find loop_phase_deg when vdb(loop_gain)=0 fall=1 failed!
+
+METRIC dc_gain_db -161.41
+METRIC ugb_hz 
+METRIC phase_margin_deg 
+ meas ac ugb_recross_hz when vdb(loop_gain)=0 rise=1 failed!
+
+METRIC ugb_recross_hz 
+Note: Simulation executed from .control section 
+
+--- stderr ---
+
+Error: measure  ugb_hz  when(WHEN) : out of interval
+
+Error: measure  phase_at_ugb  find(AT) : out of interval
+Warning from checkvalid: vector phase_at_ugb is not available or has zero length.
+Error: RHS "180 + phase_at_ugb" invalid
+Error: &ugb_hz: no such variable.
+Error: &phase_margin_deg: no such variable.
+
+Error: measure  ugb_recross_hz  when(WHEN) : out of interval
+Error: &ugb_recross_hz: no such variable.

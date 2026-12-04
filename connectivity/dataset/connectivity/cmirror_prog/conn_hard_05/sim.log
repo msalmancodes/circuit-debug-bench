@@ -1,0 +1,267 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * cmirror_prog reduced testbench: nominal tt / 1.8 v / 27 c.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC iout_nom_00 0.00111369
+METRIC vicc_nom_00 205.113
+METRIC viptat_nom_00 0.763333
+METRIC ivdd_nom_00 0.000102527
+METRIC idigb0_00 0
+METRIC idigb1_00 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_icup_00        =  1.10490e-03
+iout_icdn_00        =  1.12357e-03
+viptat_icup_00      =  7.63333e-01
+viptat_icdn_00      =  7.63333e-01
+vicc_icup_00        =  2.07377e+02
+vicc_icdn_00        =  2.02619e+02
+METRIC iout_icup_00 0.0011049
+METRIC iout_icdn_00 0.00112357
+METRIC acc_meas_00 -1.8662
+METRIC viptat_icup_00 0.763333
+METRIC viptat_icdn_00 0.763333
+METRIC vicc_icup_00 207.377
+METRIC vicc_icdn_00 202.619
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_ptup_00        =  1.13049e-03
+iout_ptdn_00        =  1.09688e-03
+vicc_ptup_00        =  2.05113e+02
+vicc_ptdn_00        =  2.05113e+02
+viptat_ptup_00      =  7.71531e-01
+viptat_ptdn_00      =  7.54630e-01
+METRIC iout_ptup_00 0.00113049
+METRIC iout_ptdn_00 0.00109688
+METRIC aptat_meas_00 3.3609
+METRIC vicc_ptup_00 205.113
+METRIC vicc_ptdn_00 205.113
+METRIC viptat_ptup_00 0.771531
+METRIC viptat_ptdn_00 0.75463
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 41
+iout_mid_00         =  1.11369e-03
+worst_dev_00        =  1.21544e-01 at=  4.50000e-01
+METRIC worst_dev_00 0.121544
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_routp_00       =  1.11381e-03
+iout_routn_00       =  1.11357e-03
+METRIC rout_00 42016.8
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC iout_nom_01 0.00108201
+METRIC vicc_nom_01 205.113
+METRIC viptat_nom_01 0.763333
+METRIC ivdd_nom_01 0.000102527
+METRIC idigb0_01 0
+METRIC idigb1_01 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_icup_01        =  1.07521e-03
+iout_icdn_01        =  1.08967e-03
+viptat_icup_01      =  7.63333e-01
+viptat_icdn_01      =  7.63333e-01
+vicc_icup_01        =  2.07377e+02
+vicc_icdn_01        =  2.02619e+02
+METRIC iout_icup_01 0.00107521
+METRIC iout_icdn_01 0.00108967
+METRIC acc_meas_01 -1.446
+METRIC viptat_icup_01 0.763333
+METRIC viptat_icdn_01 0.763333
+METRIC vicc_icup_01 207.377
+METRIC vicc_icdn_01 202.619
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_ptup_01        =  1.11661e-03
+iout_ptdn_01        =  1.04740e-03
+vicc_ptup_01        =  2.05113e+02
+vicc_ptdn_01        =  2.05113e+02
+viptat_ptup_01      =  7.71531e-01
+viptat_ptdn_01      =  7.54630e-01
+METRIC iout_ptup_01 0.00111661
+METRIC iout_ptdn_01 0.0010474
+METRIC aptat_meas_01 6.9212
+METRIC vicc_ptup_01 205.113
+METRIC vicc_ptdn_01 205.113
+METRIC viptat_ptup_01 0.771531
+METRIC viptat_ptdn_01 0.75463
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 41
+iout_mid_01         =  1.08201e-03
+worst_dev_01        =  9.97415e-02 at=  4.50000e-01
+METRIC worst_dev_01 0.0997415
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_routp_01       =  1.08211e-03
+iout_routn_01       =  1.08192e-03
+METRIC rout_01 52910.1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+METRIC iout_nom_10 0.00104816
+METRIC vicc_nom_10 205.113
+METRIC viptat_nom_10 0.763333
+METRIC ivdd_nom_10 0.000102527
+METRIC idigb0_10 0
+METRIC idigb1_10 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_icup_10        =  1.04346e-03
+iout_icdn_10        =  1.05344e-03
+viptat_icup_10      =  7.63333e-01
+viptat_icdn_10      =  7.63333e-01
+vicc_icup_10        =  2.07377e+02
+vicc_icdn_10        =  2.02619e+02
+METRIC iout_icup_10 0.00104346
+METRIC iout_icdn_10 0.00105344
+METRIC acc_meas_10 -0.9974
+METRIC viptat_icup_10 0.763333
+METRIC viptat_icdn_10 0.763333
+METRIC vicc_icup_10 207.377
+METRIC vicc_icdn_10 202.619
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_ptup_10        =  1.10162e-03
+iout_ptdn_10        =  9.94645e-04
+vicc_ptup_10        =  2.05113e+02
+vicc_ptdn_10        =  2.05113e+02
+viptat_ptup_10      =  7.71531e-01
+viptat_ptdn_10      =  7.54630e-01
+METRIC iout_ptup_10 0.00110162
+METRIC iout_ptdn_10 0.000994645
+METRIC aptat_meas_10 10.697
+METRIC vicc_ptup_10 205.113
+METRIC vicc_ptdn_10 205.113
+METRIC viptat_ptup_10 0.771531
+METRIC viptat_ptdn_10 0.75463
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  4.50000e-01
+No. of Data Rows : 41
+iout_mid_10         =  1.04815e-03
+worst_dev_10        =  7.51171e-02 at=  4.50000e-01
+METRIC worst_dev_10 0.0751171
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_routp_10       =  1.04822e-03
+iout_routn_10       =  1.04809e-03
+METRIC rout_10 72992.7
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+METRIC iout_nom_11 0.00227708
+METRIC vicc_nom_11 26.5047
+METRIC viptat_nom_11 0.763333
+METRIC ivdd_nom_11 0.000102527
+METRIC idigb0_11 0
+METRIC idigb1_11 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_icup_11        =  2.25336e-03
+iout_icdn_11        =  2.30360e-03
+viptat_icup_11      =  7.63333e-01
+viptat_icdn_11      =  7.63333e-01
+vicc_icup_11        =  2.70177e+01
+vicc_icdn_11        =  2.59504e+01
+METRIC iout_icup_11 0.00225336
+METRIC iout_icdn_11 0.0023036
+METRIC acc_meas_11 -5.0248
+METRIC viptat_icup_11 0.763333
+METRIC viptat_icdn_11 0.763333
+METRIC vicc_icup_11 27.0177
+METRIC vicc_icdn_11 25.9504
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5
+iout_ptup_11        =  2.31990e-03
+iout_ptdn_11        =  2.23466e-03
+vicc_ptup_11        =  2.69422e+01
+vicc_ptdn_11        =  2.60749e+01
+viptat_ptup_11      =  7.71531e-01
+viptat_ptdn_11      =  7.54630e-01
+METRIC iout_ptup_11 0.0023199
+METRIC iout_ptdn_11 0.00223466
+METRIC aptat_meas_11 8.524
+METRIC vicc_ptup_11 26.9422
+METRIC vicc_ptdn_11 26.075
+METRIC viptat_ptup_11 0.771531
+METRIC viptat_ptdn_11 0.75463
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 41
+iout_mid_11         =  2.27706e-03
+worst_dev_11        =  2.09473e-01 at=  4.50000e-01
+METRIC worst_dev_11 0.209473
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  8.90000e-01
+No. of Data Rows : 5
+iout_routp_11       =  2.27769e-03
+iout_routn_11       =  2.27647e-03
+METRIC rout_11 8230.45
+ngspice-46 done
+
+--- stderr ---
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
