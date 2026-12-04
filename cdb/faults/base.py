@@ -50,6 +50,7 @@ class Candidate:
         return {"category": self.category, "operator": self.operator, "sites": list(self.sites),
                 "nets": list(self.nets), "blocks": list(self.blocks), "args": dict(self.args),
                 "bias_net": self.bias_net, "shared_subckt": self.shared_subckt,
+                "pool": self.pool, "diversity_key": self.div_key,
                 "description": self.description}
 
 
