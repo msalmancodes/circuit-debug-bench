@@ -5,6 +5,7 @@ channels:
   - conda-forge
 dependencies:
   - python>=3.10
+  - pyyaml
   - ngspice>=42      # dataset validated with ngspice 42
   - git
   - make
