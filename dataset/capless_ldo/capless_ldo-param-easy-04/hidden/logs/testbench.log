@@ -1,0 +1,110 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * reduced testbench: capless_ldo (analog design bench: sky130-capless-ldo-1v0-20ma-pvt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC iq_ua 80.7746
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 101
+METRIC dc_vmax_v 1.13011
+METRIC dc_vmin_v 1.11297
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 101
+g1k                 =  -3.02637e+01
+g100k               =  -2.59492e+01
+g1m                 =  -1.05249e+01
+METRIC psr_1k_db 30.2637
+METRIC psr_100k_db 25.9492
+METRIC psr_1m_db 10.525
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vref                                       0.4
+vin                                       1.65
+vout                                   1.12382
+xdut.nb                               0.652344
+xdut.sa                                1.54687
+xdut.sb                                1.54916
+xdut.pb                               0.964239
+xdut.ns                              0.0655465
+xdut.st                                1.54819
+xdut.tail                             0.836151
+xdut.d4                                 0.5812
+xdut.d3                               0.546526
+xdut.fb                               0.449529
+xdut.gate                             0.735708
+xdut.d7                               0.921135
+xdut.s7                                1.58084
+xdut.s8                                1.52198
+xdut.cmx                               1.12382
+xdut.vc1                               1.12382
+vins                                         0
+vouts                             9.68392e-213
+xduts.nb                           -2.0275e-98
+xduts.sa                         -3.09061e-103
+xduts.sb                           4.03577e-24
+xduts.pb                          -2.83349e-18
+xduts.ns                          -2.57159e-24
+xduts.st                          -6.72152e-26
+xduts.tail                         2.88211e-18
+xduts.d4                          -1.06402e-18
+xduts.d3                           -2.5466e-18
+xduts.fb                          3.87357e-213
+xduts.gate                        -3.25622e-14
+xduts.d7                          -3.32416e-14
+xduts.s7                          -1.02412e-20
+xduts.s8                          -3.29832e-20
+xduts.cmx                         9.68392e-213
+xduts.vc1                         9.68392e-213
+vsups#branch                      -5.78877e-24
+vsup#branch                       -0.000580417
+vref#branch                                  0
+vss#branch                        -2.36879e-15
+
+ Reference value :  1.27620e-04
+ Reference value :  2.66820e-04
+No. of Data Rows : 10028
+droop               =  1.04645e+00 at=  2.00794e-05
+w1max               =  1.12382e+00 at=  2.00000e-05
+bump                =  1.22574e+00 at=  6.10120e-05
+w2min               =  1.11297e+00 at=  6.00000e-05
+t1max               =  1.11297e+00 at=  5.11000e-05
+t1min               =  1.11297e+00 at=  4.13000e-05
+t2max               =  1.12382e+00 at=  8.14206e-05
+t2min               =  1.12382e+00 at=  8.10606e-05
+METRIC step_vmin_v 1.04645
+METRIC step_vmax_v 1.22574
+METRIC tail_vmin_v 1.11297
+METRIC tail_vmax_v 1.12382
+peak                =  1.12830e+00 at=  1.00000e-04
+smax                =  1.12730e+00 at=  3.34220e-04
+smin                =  1.12730e+00 at=  3.06020e-04
+METRIC start_peak_v 1.1283
+METRIC start_settle_max_v 1.1273
+METRIC start_settle_min_v 1.1273
+ngspice-47 done
+
+--- stderr ---
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: iload: dc value used for op instead of transient time=0 value.

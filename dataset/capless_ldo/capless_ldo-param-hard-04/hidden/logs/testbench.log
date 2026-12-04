@@ -1,0 +1,116 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * reduced testbench: capless_ldo (analog design bench: sky130-capless-ldo-1v0-20ma-pvt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC iq_ua 207.525
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 101
+METRIC dc_vmax_v 1.09804
+METRIC dc_vmin_v 1.04298
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 101
+g1k                 =  -1.36218e+01
+g100k               =  -1.34525e+01
+g1m                 =  -9.22186e+00
+METRIC psr_1k_db 13.6218
+METRIC psr_100k_db 13.4525
+METRIC psr_1m_db 9.22186
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vref                                       0.4
+vin                                       1.65
+vout                                   1.06073
+xdut.nb                               0.741817
+xdut.sa                                1.23917
+xdut.sb                                1.47422
+xdut.pb                               0.456613
+xdut.ns                               0.114258
+xdut.st                                1.24291
+xdut.tail                             0.923052
+xdut.d4                               0.644427
+xdut.d3                                0.62812
+xdut.fb                                0.42429
+xdut.gate                             0.736939
+xdut.d7                              0.0763214
+xdut.s7                               0.954837
+xdut.s8                               0.973864
+xdut.cmx                               1.06073
+xdut.vc1                               1.06073
+vins                                         0
+vouts                                        0
+xduts.nb                                     0
+xduts.sa                                     0
+xduts.sb                                     0
+xduts.pb                                     0
+xduts.ns                                     0
+xduts.st                                     0
+xduts.tail                                   0
+xduts.d4                                     0
+xduts.d3                                     0
+xduts.fb                                     0
+xduts.gate                                   0
+xduts.d7                                     0
+xduts.s7                                     0
+xduts.s8                                     0
+xduts.cmx                                    0
+xduts.vc1                                    0
+vsups#branch                                 0
+vsup#branch                       -0.000710719
+vref#branch                                  0
+vss#branch                         3.74502e-15
+
+ Reference value :  1.25180e-04
+ Reference value :  2.75780e-04
+No. of Data Rows : 10032
+droop               =  1.01006e+00 at=  2.01859e-05
+w1max               =  1.06073e+00 at=  2.00000e-05
+bump                =  1.12175e+00 at=  6.10040e-05
+w2min               =  1.04298e+00 at=  6.00000e-05
+t1max               =  1.04298e+00 at=  4.43800e-05
+t1min               =  1.04298e+00 at=  4.10600e-05
+t2max               =  1.06073e+00 at=  8.10160e-05
+t2min               =  1.06073e+00 at=  8.10560e-05
+METRIC step_vmin_v 1.01006
+METRIC step_vmax_v 1.12175
+METRIC tail_vmin_v 1.04298
+METRIC tail_vmax_v 1.06072
+peak                =  1.09606e+00 at=  7.81360e-05
+smax                =  1.04049e+00 at=  3.28420e-04
+smin                =  1.04049e+00 at=  2.00660e-04
+METRIC start_peak_v 1.09606
+METRIC start_settle_max_v 1.04049
+METRIC start_settle_min_v 1.04049
+ngspice-47 done
+
+--- stderr ---
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: iload: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed

@@ -1,0 +1,56 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hidden representative-pvt bidirectional 3/4, 7/8, and 15/16 major-carry transitions.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.00000e-13
+ Reference value :  7.46361e-09
+ Reference value :  1.65236e-08
+ Reference value :  2.45403e-08
+ Reference value :  3.15624e-08
+ Reference value :  3.91724e-08
+ Reference value :  4.63973e-08
+ Reference value :  5.38993e-08
+ Reference value :  6.12943e-08
+ Reference value :  6.91043e-08
+ Reference value :  7.59365e-08
+ Reference value :  8.38165e-08
+No. of Data Rows : 8710
+supply_value        =  1.80000e+00
+enter34u_s          =  2.29609e-08
+enter34d_s          =  2.74599e-08
+enter78u_s          =  4.76248e-08
+enter78d_s          =  5.27274e-08
+enter1516u_s        =  7.22163e-08
+enter1516d_s        =  7.88010e-08
+end34u_v            =  2.19845e-01
+end34d_v            =  1.69209e-01
+end78u_v            =  4.47787e-01
+end78d_v            =  3.94698e-01
+end1516u_v          =  9.01680e-01
+end1516d_v          =  8.50238e-01
+max34u_v            =  2.19845e-01 at=  2.49900e-08
+min34u_v            =  1.64000e-01 at=  2.01367e-08
+max34d_v            =  2.23214e-01 at=  2.52023e-08
+min34d_v            =  1.69183e-01 at=  3.00000e-08
+max78u_v            =  4.47812e-01 at=  5.00000e-08
+min78u_v            =  3.88518e-01 at=  4.51378e-08
+max78d_v            =  4.57408e-01 at=  5.02165e-08
+min78d_v            =  3.94667e-01 at=  5.50000e-08
+max1516u_v          =  9.01706e-01 at=  7.50000e-08
+min1516u_v          =  8.40933e-01 at=  7.00000e-08
+max1516d_v          =  9.41805e-01 at=  7.52696e-08
+min1516d_v          =  8.50208e-01 at=  7.99965e-08
+settle34u_s = 2.960870e-09
+settle34d_s = 2.459850e-09
+settle78u_s = 2.624830e-09
+settle78d_s = 2.727380e-09
+settle1516u_s = 2.216340e-09
+settle1516d_s = 3.800960e-09
+ngspice-47 done

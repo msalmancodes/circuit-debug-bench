@@ -1,0 +1,199 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hidden representative-pvt full-code staircase with finite-strength digital input buffers.
+
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  2.50000e-13
+ Reference value :  1.92403e-08
+ Reference value :  3.77470e-08
+ Reference value :  5.52523e-08
+ Reference value :  7.29123e-08
+ Reference value :  9.25012e-08
+ Reference value :  1.10422e-07
+ Reference value :  1.28921e-07
+ Reference value :  1.47658e-07
+No. of Data Rows : 7577
+code0_v             =  3.64701e-04
+code1_v             =  4.25589e-02
+code2_v             =  9.37855e-02
+code3_v             =  1.41403e-01
+code4_v             =  1.96066e-01
+code5_v             =  2.43725e-01
+code6_v             =  2.95355e-01
+code7_v             =  3.42979e-01
+code8_v             =  4.00869e-01
+code9_v             =  4.48466e-01
+code10_v            =  5.00086e-01
+code11_v            =  5.47697e-01
+code12_v            =  6.02412e-01
+code13_v            =  6.50049e-01
+code14_v            =  7.01678e-01
+code15_v            =  7.49287e-01
+code16_v            =  8.05836e-01
+code17_v            =  8.53116e-01
+code18_v            =  9.05034e-01
+code19_v            =  9.52942e-01
+code20_v            =  1.00810e+00
+code21_v            =  1.05605e+00
+code22_v            =  1.10805e+00
+code23_v            =  1.15598e+00
+code24_v            =  1.21445e+00
+code25_v            =  1.26238e+00
+code26_v            =  1.31442e+00
+code27_v            =  1.36237e+00
+code28_v            =  1.41769e+00
+code29_v            =  1.46570e+00
+code30_v            =  1.51780e+00
+code31_v            =  1.56580e+00
+vdd_charge          =  -5.26301e-11 from=  2.50000e-09 to=  1.62500e-07
+supply_value        =  1.62000e+00
+power_avg_w = 5.328795e-04
+ngspice-47 done
+
+--- stderr ---
+
+Checking parameters for BSIM 4.5 model xdac.xsn4:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsp4:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsn3:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsp3:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsn2:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsp2:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsn0:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xsp0:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xin4:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xip4:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xin3:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xip3:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xin2:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xip2:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xin1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xip1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xin0:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdac.xip0:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb4.xdn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdb4.xdp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb4.xdp0:pshort_model.24
+Warning: Pdibl1 = -0.0571038 is negative.
+Warning: Pdibl2 = -0.000287523 is negative.
+
+Checking parameters for BSIM 4.5 model xdb3.xdn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdb3.xdp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb3.xdp0:pshort_model.24
+Warning: Pdibl1 = -0.0571038 is negative.
+Warning: Pdibl2 = -0.000287523 is negative.
+
+Checking parameters for BSIM 4.5 model xdb2.xdn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdb2.xdp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb2.xdp0:pshort_model.24
+Warning: Pdibl1 = -0.0571038 is negative.
+Warning: Pdibl2 = -0.000287523 is negative.
+
+Checking parameters for BSIM 4.5 model xdb1.xdn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdb1.xdp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb1.xdp0:pshort_model.24
+Warning: Pdibl1 = -0.0571038 is negative.
+Warning: Pdibl2 = -0.000287523 is negative.
+
+Checking parameters for BSIM 4.5 model xdb0.xdn1:nshort_model.8
+Warning: Eta0 = -0.0142352 is negative.
+
+Checking parameters for BSIM 4.5 model xdb0.xdp1:pshort_model.8
+Warning: A2 = 1.10353 is larger than 1. A2 is set to 1 and A1 is set to 0.
+Warning: Pdibl1 = -0.0568158 is negative.
+Warning: Pdibl2 = -0.00127972 is negative.
+
+Checking parameters for BSIM 4.5 model xdb0.xdp0:pshort_model.24
+Warning: Pdibl1 = -0.0571038 is negative.
+Warning: Pdibl2 = -0.000287523 is negative.

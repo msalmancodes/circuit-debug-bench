@@ -1,0 +1,54 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hidden representative-pvt full-code staircase with finite-strength digital input buffers.
+
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  2.50000e-13
+ Reference value :  3.26317e-08
+ Reference value :  6.37574e-08
+ Reference value :  9.50794e-08
+ Reference value :  1.24928e-07
+ Reference value :  1.57154e-07
+No. of Data Rows : 7413
+code0_v             =  1.73009e-04
+code1_v             =  5.21098e-02
+code2_v             =  1.14163e-01
+code3_v             =  1.73050e-01
+code4_v             =  2.39118e-01
+code5_v             =  2.98265e-01
+code6_v             =  3.60805e-01
+code7_v             =  4.19676e-01
+code8_v             =  4.89210e-01
+code9_v             =  5.48730e-01
+code10_v            =  6.11254e-01
+code11_v            =  6.70087e-01
+code12_v            =  7.36087e-01
+code13_v            =  7.95157e-01
+code14_v            =  8.57622e-01
+code15_v            =  9.16432e-01
+code16_v            =  9.88668e-01
+code17_v            =  1.04910e+00
+code18_v            =  1.11167e+00
+code19_v            =  1.17049e+00
+code20_v            =  1.23653e+00
+code21_v            =  1.29560e+00
+code22_v            =  1.35808e+00
+code23_v            =  1.41691e+00
+code24_v            =  1.48654e+00
+code25_v            =  1.54605e+00
+code26_v            =  1.60861e+00
+code27_v            =  1.66748e+00
+code28_v            =  1.73366e+00
+code29_v            =  1.79282e+00
+code30_v            =  1.85542e+00
+code31_v            =  1.91435e+00
+vdd_charge          =  -5.81492e-11 from=  2.50000e-09 to=  1.62500e-07
+supply_value        =  1.98000e+00
+power_avg_w = 7.195962e-04
+ngspice-47 done

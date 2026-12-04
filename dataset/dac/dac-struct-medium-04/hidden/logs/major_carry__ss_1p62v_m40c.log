@@ -1,0 +1,55 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hidden representative-pvt bidirectional 3/4, 7/8, and 15/16 major-carry transitions.
+
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.00000e-13
+ Reference value :  7.49517e-09
+ Reference value :  1.72852e-08
+ Reference value :  2.53252e-08
+ Reference value :  3.28636e-08
+ Reference value :  4.03536e-08
+ Reference value :  4.74766e-08
+ Reference value :  5.49820e-08
+ Reference value :  6.26248e-08
+ Reference value :  7.08632e-08
+ Reference value :  7.83187e-08
+No. of Data Rows : 8693
+supply_value        =  1.62000e+00
+enter34u_s          =  2.28597e-08
+enter34d_s          =  2.77131e-08
+enter78u_s          =  4.73051e-08
+enter78d_s          =  5.31236e-08
+enter1516u_s        =  7.16957e-08
+enter1516d_s        =  7.92900e-08
+end34u_v            =  1.97908e-01
+end34d_v            =  1.52839e-01
+end78u_v            =  4.03381e-01
+end78d_v            =  3.56240e-01
+end1516u_v          =  8.12206e-01
+end1516d_v          =  7.67386e-01
+max34u_v            =  1.97908e-01 at=  2.49900e-08
+min34u_v            =  1.47312e-01 at=  2.01914e-08
+max34d_v            =  2.05363e-01 at=  2.53098e-08
+min34d_v            =  1.52812e-01 at=  3.00000e-08
+max78u_v            =  4.03400e-01 at=  5.00000e-08
+min78u_v            =  3.48989e-01 at=  4.52088e-08
+max78d_v            =  4.22530e-01 at=  5.03256e-08
+min78d_v            =  3.56205e-01 at=  5.50000e-08
+max1516u_v          =  8.12223e-01 at=  7.50000e-08
+min1516u_v          =  7.55906e-01 at=  7.02482e-08
+max1516d_v          =  8.70097e-01 at=  7.53790e-08
+min1516d_v          =  7.67338e-01 at=  7.99987e-08
+settle34u_s = 2.859730e-09
+settle34d_s = 2.713070e-09
+settle78u_s = 2.305080e-09
+settle78d_s = 3.123570e-09
+settle1516u_s = 1.695720e-09
+settle1516d_s = 4.289980e-09
+ngspice-47 done
