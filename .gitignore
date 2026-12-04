@@ -4,3 +4,13 @@ __pycache__/
 *.raw
 .DS_Store
 .cache/
+# downloaded models (make setup) and simulation caches
+pdk/
+work/
+regenerated/
+*.pyc
+.ipynb_checkpoints/
+/work/
+/build/
+/regenerated/
+/eval.json
