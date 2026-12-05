@@ -1,6 +1,4 @@
-numpy
-pandas
-pyyaml
-pytest
-matplotlib
-volare
+# pip fallback; pyproject.toml + uv.lock are the source of truth (`uv sync`).
+pyyaml>=6.0
+volare>=0.20
+pytest>=8
