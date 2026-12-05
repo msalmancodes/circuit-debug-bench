@@ -15,3 +15,5 @@ regenerated/
 /regenerated/
 /eval.json
 /.claude/
+# Part 2 agent runs (transcripts contain benchmark content)
+/results/
