@@ -1,0 +1,115 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * reduced testbench: two_stage_miller_opamp
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+
+No. of Data Rows : 1
+METRIC power_uw 18300.5
+METRIC out_err_mv 3.81995
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 901
+dc_gain_db          =  6.25280e+01
+ugb_hz              =  5.67611e+07
+phase_at_ugb        =  -1.12190e+02
+psrr_1k_db          =  5.34651e+01
+psrr_1m_db          =  3.75487e+01
+cmrr_1k_db          =  6.01569e+01
+METRIC gain_db 62.528
+METRIC ugb_mhz 56.7611
+METRIC pm_deg 67.8098
+METRIC psrr_1k_db 53.465
+METRIC psrr_1m_db 37.5487
+METRIC cmrr_db 60.1569
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vdda                                       1.8
+irefa                                 0.718024
+vinpa                                      0.9
+vouta                                  0.90382
+vinna                                  0.90382
+xa.tail                               0.298638
+xa.nleft                              0.799083
+xa.stage1                              1.25641
+xa.obias                              0.628844
+xa.comp                                1.25641
+vddb                                       1.8
+irefb                                 0.718024
+vinpb                                      0.9
+voutb                                  0.90382
+vinnb                                  0.90382
+xb.tail                               0.298638
+xb.nleft                              0.799083
+xb.stage1                              1.25641
+xb.obias                              0.628844
+xb.comp                                1.25641
+vddc                                       1.8
+irefc                                 0.718024
+vinpc                                      0.9
+vinnc                                  0.90382
+voutc                                  0.90382
+xc.tail                               0.298638
+xc.nleft                              0.799083
+xc.stage1                              1.25641
+xc.obias                              0.628844
+xc.comp                                1.25641
+vddd                                       1.8
+irefd                                 0.718024
+vinpd                                     0.65
+voutd                                 0.653781
+vinnd                                 0.653781
+xd.tail                               0.101636
+xd.nleft                              0.811767
+xd.stage1                               1.2801
+xd.obias                              0.628844
+xd.comp                                 1.2801
+vfbd#branch                       -3.46945e-18
+vind#branch                                  0
+vddd#branch                         -0.0103665
+vfbc#branch                        5.71591e-16
+vinc#branch                                  0
+vddc#branch                         -0.0101669
+vfbb#branch                        3.29164e-16
+vinb#branch                                  0
+vddb#branch                         -0.0101669
+vtesta#branch                                0
+vina#branch                                  0
+vdda#branch                         -0.0101669
+vss#branch                         2.84094e-16
+
+ Reference value :  1.11650e-07
+ Reference value :  2.65250e-07
+
+No. of Data Rows : 3821
+rise_time           =  1.01447e-08 targ=  3.11346e-08 trig=  2.09900e-08
+fall_time           =  7.16127e-09 targ=  2.11917e-07 trig=  2.04756e-07
+METRIC slew_rise_v_per_us 29.5722
+METRIC slew_fall_v_per_us 41.892
+ngspice-47 done
+
+Warning: can't find the initialization file spinit.
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
