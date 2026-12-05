@@ -1,0 +1,164 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * reduced testbench: two_stage_miller_opamp
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC power_uw 1027.9
+METRIC out_err_mv -30.477
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  1.00000e+01
+No. of Data Rows : 901
+dc_gain_db          =  7.62728e+01
+ugb_hz              =  6.43866e+07
+phase_at_ugb        =  -1.40036e+02
+psrr_1k_db          =  4.18608e+01
+psrr_1m_db          =  4.17495e+01
+cmrr_1k_db          =  3.50413e+01
+METRIC gain_db 76.2728
+METRIC ugb_mhz 64.3866
+METRIC pm_deg 39.9644
+METRIC psrr_1k_db 41.8608
+METRIC psrr_1m_db 41.7495
+METRIC cmrr_db 35.0413
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vdda                                       1.8
+irefa                                  569.333
+vinpa                                      0.9
+vouta                                 0.867582
+vinna                                 0.867582
+xa.tail                               0.281969
+xa.nleft                              0.769819
+xa.stage1                             0.736105
+xa.obias                              0.668649
+xa.comp                               0.735387
+vddb                                       1.8
+irefb                                  569.333
+vinpb                                      0.9
+voutb                                 0.867581
+vinnb                                 0.867581
+xb.tail                               0.281969
+xb.nleft                              0.769819
+xb.stage1                             0.736105
+xb.obias                              0.668649
+xb.comp                               0.735387
+vddc                                       1.8
+irefc                                  569.333
+vinpc                                      0.9
+vinnc                                 0.867579
+voutc                                 0.867579
+xc.tail                               0.281968
+xc.nleft                              0.769819
+xc.stage1                             0.736103
+xc.obias                              0.668649
+xc.comp                               0.735384
+vddd                                       1.8
+irefd                                  569.278
+vinpd                                     0.65
+voutd                                  0.62189
+vinnd                                  0.62189
+xd.tail                               0.128896
+xd.nleft                               0.85758
+xd.stage1                             0.740321
+xd.obias                              0.668654
+xd.comp                               0.740326
+vfbd#branch                       -2.91918e-07
+vind#branch                       -3.37258e-05
+vddd#branch                       -0.000560906
+vfbc#branch                        -7.4975e-06
+vinc#branch                       -4.60248e-05
+vddc#branch                       -0.000573033
+vfbb#branch                        7.42495e-06
+vinb#branch                       -4.60894e-05
+vddb#branch                        -0.00057303
+vtesta#branch                      7.42204e-06
+vina#branch                       -4.60917e-05
+vdda#branch                       -0.000573031
+vss#branch                        -2.43872e-09
+
+ Reference value :  0.00000e+00
+ Reference value :  3.19150e-07
+No. of Data Rows : 3820
+rise_time           =  3.71652e-09 targ=  2.52594e-08 trig=  2.15429e-08
+fall_time           =  8.11186e-10 targ=  2.03201e-07 trig=  2.02390e-07
+METRIC slew_rise_v_per_us 80.7207
+METRIC slew_fall_v_per_us 369.829
+ngspice-47 done
+
+--- stderr ---
+Warning: singular matrix:  check node irefd
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: singular matrix:  check node irefd
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully

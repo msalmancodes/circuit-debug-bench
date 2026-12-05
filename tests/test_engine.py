@@ -23,19 +23,19 @@ import pytest
 
 from conftest import FakeEvaluator, FakeList, make_candidate, scaled, toy_evaluator_factory
 from cdb import build
-from cdb.cache import EvalCache, cache_key, is_transient
 from cdb.check_dataset import audit, compare, defines_subckt, exponent_tokens
 from cdb.check_dataset import Report as AuditReport
-from cdb.composer import (ComposeError, compatible, compose, rename_in_record, rename_value,
-                          token_roles)
-from cdb.config import load_config
-from cdb.difficulty import check_label, single_tier
-from cdb.driver import GenerationError, generate, symptom_signature
 from cdb.evaluators.base import EvalResult
 from cdb.faults import get_category
 from cdb.netlist.common import (identifiers, is_normalized, line_ops, new_identifiers, normalize,
                                 rename_identifiers)
-from cdb.writer import SCHEMA, _fault_entry, normalize_log, write_global, write_job
+from cdb.pipeline.cache import EvalCache, cache_key, is_transient
+from cdb.pipeline.composer import (ComposeError, compatible, compose, rename_in_record,
+                                   rename_value, token_roles)
+from cdb.pipeline.config import load_config
+from cdb.pipeline.difficulty import check_label, single_tier
+from cdb.pipeline.driver import GenerationError, generate, symptom_signature
+from cdb.pipeline.writer import SCHEMA, _fault_entry, normalize_log, write_global, write_job
 
 QUIET = lambda *_: None  # noqa: E731
 
@@ -343,7 +343,7 @@ def test_composite_structural_duplicates_rename_copy_site():
 
 def test_hard_combos_prefers_different_blocks(toy_circuit):
     import random
-    from cdb.composer import hard_combos
+    from cdb.pipeline.composer import hard_combos
 
     class S:                                    # stands in for driver.Single (identity hash)
         def __init__(self, cand, tier, rule_tier):
@@ -407,7 +407,7 @@ def test_determinism_across_worker_counts(toy_circuit, toy_cfg, fake_categories,
 
 
 def test_fi_jobs_environment(monkeypatch, toy_circuit):
-    from cdb.parallel import Evaluation, default_jobs
+    from cdb.pipeline.parallel import Evaluation, default_jobs
     monkeypatch.setenv("FI_JOBS", "1")
     assert default_jobs() == 1
     ev = Evaluation(toy_circuit, evaluator_factory=toy_evaluator_factory)
@@ -787,7 +787,7 @@ def test_publish_restores_old_dataset_when_interrupted(tmp_path, monkeypatch):
 
 
 def test_env_filters(monkeypatch, toy_cfg):
-    from cdb.config import filters_from
+    from cdb.pipeline.config import filters_from
     monkeypatch.setenv("CATEGORIES", "fakeseq")
     monkeypatch.setenv("CIRCUITS", "toy")
     cats, circs = filters_from(None, None)
@@ -841,7 +841,7 @@ def _sims(*rcs) -> list[dict]:
     _res(error="1 of 2 ngspice runs failed (first: b1/tt exit -11)", sims=_sims(0, -11)),
 ], ids=["timeout", "failed_to_start", "evaluation_error", "killed", "one_run_killed"])
 def test_transient_results_are_never_cached(result, toy_circuit, tmp_path):
-    from cdb.parallel import Evaluation
+    from cdb.pipeline.parallel import Evaluation
     assert is_transient(result)
     cache = EvalCache(tmp_path / "cache")
     k = cache_key("netlist", "key")

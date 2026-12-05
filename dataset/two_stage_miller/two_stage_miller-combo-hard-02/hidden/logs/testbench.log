@@ -1,0 +1,109 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * reduced testbench: two_stage_miller_opamp
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC power_uw 457.636
+METRIC out_err_mv -3.63834
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 901
+dc_gain_db          =  7.70330e+01
+ugb_hz              =  1.44753e+08
+phase_at_ugb        =  -2.36116e+02
+psrr_1k_db          =  3.74405e+01
+psrr_1m_db          =  3.73666e+01
+cmrr_1k_db          =  7.93197e+01
+METRIC gain_db 77.033
+METRIC ugb_mhz 144.753
+METRIC pm_deg -56.1157
+METRIC psrr_1k_db 37.4405
+METRIC psrr_1m_db 37.3666
+METRIC cmrr_db 79.3197
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vdda                                       1.8
+irefa                                 0.623543
+vinpa                                      0.9
+vouta                                 0.896362
+vinna                                 0.896362
+xa.tail                               0.295762
+xa.nleft                                 0.792
+xa.stage1                             0.827451
+xa.obias                              0.747702
+xa.comp                               0.827451
+vddb                                       1.8
+irefb                                 0.623543
+vinpb                                      0.9
+voutb                                 0.896362
+vinnb                                 0.896362
+xb.tail                               0.295762
+xb.nleft                                 0.792
+xb.stage1                             0.827451
+xb.obias                              0.747702
+xb.comp                               0.827451
+vddc                                       1.8
+irefc                                 0.623543
+vinpc                                      0.9
+vinnc                                 0.896362
+voutc                                 0.896362
+xc.tail                               0.295762
+xc.nleft                                 0.792
+xc.stage1                             0.827451
+xc.obias                              0.747702
+xc.comp                               0.827451
+vddd                                       1.8
+irefd                                 0.623543
+vinpd                                     0.65
+voutd                                 0.646561
+vinnd                                 0.646561
+xd.tail                              0.0947269
+xd.nleft                              0.797781
+xd.stage1                             0.831556
+xd.obias                              0.747702
+xd.comp                               0.831556
+vfbd#branch                       -1.44973e-16
+vind#branch                                  0
+vddd#branch                       -0.000254714
+vfbc#branch                       -5.88617e-19
+vinc#branch                                  0
+vddc#branch                       -0.000254242
+vfbb#branch                       -2.82905e-17
+vinb#branch                                  0
+vddb#branch                       -0.000254242
+vtesta#branch                     -4.41052e-17
+vina#branch                                  0
+vdda#branch                       -0.000254242
+vss#branch                         6.65729e-15
+
+ Reference value :  2.23850e-07
+No. of Data Rows : 3820
+rise_time           =  2.47025e-09 targ=  2.42810e-08 trig=  2.18108e-08
+fall_time           =  -1.90046e-07 targ=  3.52744e-08 trig=  2.25320e-07
+METRIC slew_rise_v_per_us 121.445
+METRIC slew_fall_v_per_us -1.57856
+ngspice-47 done
+
+--- stderr ---
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed

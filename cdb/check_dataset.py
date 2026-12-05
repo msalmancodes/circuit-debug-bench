@@ -1,4 +1,4 @@
-"""Audit a dataset folder (plan section 5). Non-zero exit when anything is wrong.
+"""Audit a dataset folder (`make check`). Non-zero exit when anything is wrong.
 
     python3 -m cdb.check_dataset [--dataset DIR] [--resim N] [--against DIR] [--allow-missing]
 
@@ -19,10 +19,12 @@ note). Per instance:
   * the stored evaluation simulated and fails clearly; ``severity_max`` matches it;
   * the difficulty label obeys the rule (hard <=> n_faults >= 2 or a non-local single); every
     constituent of a composed hard instance fails clearly on its own (``constituent_symptoms``
-    ``severity_max >= 1``); ``same_block`` hard instances are reported as warnings;
+    ``severity_max >= 1``); a combined-category instance stays broken with any one fault undone
+    (``leave_one_out``); ``same_block`` hard instances are reported as warnings;
   * no timings and no temporary/absolute paths in JSON files and logs.
 Per circuit: the golden passes; faulted texts and edit-site sets are unique; tier counts per
-(circuit, category) equal ``per_tier``; the diversity cap holds; one generation log per category
+(circuit, category) follow the category's tier plan (``per_tier``; combined: all hard); the diversity
+cap holds; one generation log per category
 (candidates it records as skipped after timing out are reported as warnings).
 Globally: manifest/splits/toolchain/card present and current; toolchain fingerprint (warning).
 
@@ -46,15 +48,16 @@ from typing import Callable
 
 import yaml
 
-from cdb.config import TIERS, Config, load_config
-from cdb.difficulty import check_label
 from cdb.evaluators.base import EvalResult, _unnum
 from cdb.netlist.common import (PATCH_CMD, digest, gnu_patch, is_normalized, normalize,
                                 suspicious_names)
 from cdb.netlist.params import has_exponent
 from cdb.paths import CIRCUITS_DIR, DATASET_DIR, REPO_ROOT
-from cdb.writer import (_TMP_RE, GLOBAL_FILES, INSTANCE_RE, SCHEMA, TIMING_KEYS, TOKENS,
-                        expected_task_files, manifest_rows, task_file_text, toolchain_fingerprint)
+from cdb.pipeline.config import TIERS, Config, load_config
+from cdb.pipeline.difficulty import check_label
+from cdb.pipeline.writer import (_TMP_RE, GLOBAL_FILES, INSTANCE_RE, SCHEMA, TIMING_KEYS, TOKENS,
+                                 expected_task_files, manifest_rows, task_file_text,
+                                 toolchain_fingerprint)
 
 FAULT_KEYS = ("schema", "instance_id", "circuit", "base_task", "category", "difficulty",
               "difficulty_basis", "severity_max", "seed", "generator", "n_faults", "diversity_key",
@@ -75,6 +78,15 @@ class Report:
     @property
     def ok(self) -> bool:
         return not self.problems
+
+
+def _tier_plan(category: str, cfg) -> dict:
+    """Instances per tier the job must have (``FaultCategory.tier_plan``; combined: all hard)."""
+    try:
+        from cdb.faults import get_category
+        return get_category(category).tier_plan(cfg.per_tier)
+    except (SystemExit, Exception):  # noqa: BLE001 - unknown or broken category: config per_tier
+        return dict(cfg.per_tier)
 
 
 def _token_for(category: str) -> str:
@@ -342,7 +354,18 @@ def _audit_instance(idir: Path, cdir: Path, golden: str, circuit, cfg: Config, r
                             float(_unnum(meta["severity_max"])), cfg.difficulty):
         P(f"{name}: {prob}")
     cons = meta["constituent_symptoms"]
-    if meta["n_faults"] >= 2 and not cons:
+    if meta["n_faults"] >= 2 and meta["difficulty_basis"] == "leave_one_out":
+        # combined category: undoing any one fault must leave a clear failure (or no simulation)
+        loo = meta.get("leave_one_out")
+        if not isinstance(loo, list) or len(loo) != meta["n_faults"]:
+            P(f"{name}: {len(loo) if isinstance(loo, list) else 'no'} leave_one_out results for "
+              f"n_faults={meta['n_faults']}")
+        else:
+            for i, r in enumerate(loo):
+                if not isinstance(r, dict) or r.get("outcome") not in ("clear_failure", "does_not_simulate"):
+                    P(f"{name}: undoing fault {i} alone leaves "
+                      f"{r.get('outcome') if isinstance(r, dict) else r!r} (every fault must matter)")
+    elif meta["n_faults"] >= 2 and not cons:
         P(f"{name}: composite without constituent_symptoms")
     elif meta["n_faults"] >= 2 and meta["difficulty_basis"] == "combined":
         # built by the composer: each constituent must fail clearly on its own
@@ -468,9 +491,10 @@ def _audit_circuit(cdir: Path, cfg: Config, circuits_root: Path, rep: Report) ->
             rep.notes.append(f"{name}/{cat}: {n_same} same_block hard instance(s) (see WARNING lines)")
         if cfg.job(name, cat) is None:
             P(f"{name}: {len(metas)} {cat} instances but no ({cat}, {name}) job in {cfg.path.name}")
+        plan = _tier_plan(cat, cfg)
         for t in TIERS:
-            if counts.get(t, 0) != cfg.per_tier.get(t, 0):
-                P(f"{name}/{cat}: {counts.get(t, 0)} {t} instances, config wants {cfg.per_tier.get(t, 0)}")
+            if counts.get(t, 0) != plan.get(t, 0):
+                P(f"{name}/{cat}: {counts.get(t, 0)} {t} instances, config wants {plan.get(t, 0)}")
             dk = Counter(m["diversity_key"] for m in metas if m["difficulty"] == t)
             over = {k: v for k, v in dk.items() if v > cap}
             if over:
@@ -540,7 +564,7 @@ def audit(dataset: Path, cfg: Config | None = None, circuits_root: Path = CIRCUI
 
     # ---- re-simulation --------------------------------------------------------------------
     if resim:
-        from cdb.parallel import default_evaluator_factory
+        from cdb.pipeline.parallel import default_evaluator_factory
         factory = evaluator_factory or default_evaluator_factory
         for cname, insts in sorted(audited.items()):
             if not insts:

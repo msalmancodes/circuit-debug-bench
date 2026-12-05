@@ -294,7 +294,7 @@ def toy_config_path(tmp_path) -> Path:
 
 @pytest.fixture
 def toy_cfg(toy_config_path):
-    from cdb.config import load_config
+    from cdb.pipeline.config import load_config
     return load_config(toy_config_path)
 
 

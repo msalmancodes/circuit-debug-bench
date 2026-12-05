@@ -1,0 +1,127 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * reduced testbench: two_stage_miller_opamp
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+METRIC power_uw 566.673
+METRIC out_err_mv 850.326
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 901
+dc_gain_db          =  -4.24565e+01
+psrr_1k_db          =  1.82782e-01
+psrr_1m_db          =  5.82332e-01
+cmrr_1k_db          =  3.42668e+01
+METRIC gain_db -42.4566
+METRIC ugb_mhz
+METRIC pm_deg
+METRIC psrr_1k_db 0.182782
+METRIC psrr_1m_db 0.582332
+METRIC cmrr_db 34.2668
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vdda                                       1.8
+irefa                                  0.71481
+vinpa                                      0.9
+vouta                                  1.75033
+vinna                                  1.75033
+xa.tail                               0.624035
+xa.nleft                              0.631061
+xa.stage1                             0.623857
+xa.obias                              0.787375
+xa.comp                               0.623857
+vddb                                       1.8
+irefb                                  0.71481
+vinpb                                      0.9
+voutb                                  1.75033
+vinnb                                  1.75033
+xb.tail                               0.624035
+xb.nleft                              0.631061
+xb.stage1                             0.623857
+xb.obias                              0.787375
+xb.comp                               0.623857
+vddc                                       1.8
+irefc                                  0.71481
+vinpc                                      0.9
+vinnc                                  1.75033
+voutc                                  1.75033
+xc.tail                               0.624035
+xc.nleft                              0.631061
+xc.stage1                             0.623857
+xc.obias                              0.787375
+xc.comp                               0.623857
+vddd                                       1.8
+irefd                                  0.71481
+vinpd                                     0.65
+voutd                                  1.72306
+vinnd                                  1.72306
+xd.tail                               0.623544
+xd.nleft                              0.631065
+xd.stage1                             0.572876
+xd.obias                              0.787375
+xd.comp                               0.572876
+vfbd#branch                       -1.38812e-16
+vind#branch                                  0
+vddd#branch                       -0.000327733
+vfbc#branch                       -2.23022e-16
+vinc#branch                                  0
+vddc#branch                       -0.000314819
+vfbb#branch                        1.58607e-16
+vinb#branch                                  0
+vddb#branch                       -0.000314819
+vtesta#branch                     -1.51005e-16
+vina#branch                                  0
+vdda#branch                       -0.000314819
+vss#branch                        -1.96097e-15
+
+ Reference value :  2.70150e-07
+No. of Data Rows : 3820
+METRIC slew_rise_v_per_us
+METRIC slew_fall_v_per_us
+ngspice-47 done
+
+--- stderr ---
+
+Error: measure  ugb_hz  when(WHEN) : out of interval
+ meas ac ugb_hz when vdb(loop_gain)=0 fall=1 failed!
+
+
+Error: measure  phase_at_ugb  find(AT) : out of interval
+ meas ac phase_at_ugb find loop_phase_deg when vdb(loop_gain)=0 fall=1 failed!
+
+Warning from checkvalid: vector ugb_hz is not available or has zero length.
+Error: RHS "ugb_hz / 1e6" invalid
+Warning from checkvalid: vector phase_at_ugb is not available or has zero length.
+Error: RHS "180 + phase_at_ugb" invalid
+Error: &ugb_mhz: no such variable.
+Error: &pm_deg: no such variable.
+
+Error: measure  rise_time  trig(TRIG) : out of interval
+ meas tran rise_time trig v(voutd) val=0.75 rise=1 td=20n targ v(voutd) val=1.05 rise=1 failed!
+
+
+Error: measure  fall_time  trig(TRIG) : out of interval
+ meas tran fall_time trig v(voutd) val=1.05 fall=1 td=200n targ v(voutd) val=0.75 fall=1 failed!
+
+Warning from checkvalid: vector rise_time is not available or has zero length.
+Error: RHS "0.3 / rise_time / 1e6" invalid
+Warning from checkvalid: vector fall_time is not available or has zero length.
+Error: RHS "0.3 / fall_time / 1e6" invalid
+Error: &slew_rise: no such variable.
+Error: &slew_fall: no such variable.
