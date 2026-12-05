@@ -7,3 +7,7 @@ eval.json
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Part 2 agent evaluation: API keys and (large) results
+agent_eval/.env
+results/
