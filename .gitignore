@@ -15,5 +15,7 @@ regenerated/
 /regenerated/
 /eval.json
 /.claude/
-# Part 2 agent runs (transcripts contain benchmark content)
+# Part 2 agent runs (transcripts contain benchmark content) and API keys
 /results/
+agent_eval/.env
+.env
